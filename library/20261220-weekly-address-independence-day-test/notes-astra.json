@@ -1,0 +1,115 @@
+{
+  "author": "GPT-6.3 Astra via T3",
+  "created": "2026-12-20T20:20:30Z",
+  "summary": "He delivers the address at a measured pace, looking mostly toward the camera and often letting a movement finish before the next phrase begins. In the wider shot, he brings both hands up around the meaning of Independence Day, then uses a smaller right-hand beat to finish the contrast between “for us” and “by us.” On “nearly unthinkable,” the hand, brows and head turn work together. In close-up, the clearest shift comes after “we, the people,” when he lifts his chin and brows together. His face holds much steadier as he begins thanking the military.",
+  "baseline": "His shoulders stay fairly level and his head usually faces forward. He often lifts his chin to start a phrase and dips it to finish. His brows generally sit low, so a sustained lift stands out. The engine counts about 21 blinks per minute across the clip, unevenly spaced. It detects hands in about 40% of the wider shot and under 1% of the close-up. The crop explains much of that difference.",
+  "moments": [
+    {
+      "t0": 16.8,
+      "t1": 19.3,
+      "title": "A brow lift as he names the guests",
+      "observed": "While describing the military families at the White House, he blinks and raises both brows higher than anywhere else in the clip. They stay up as his eyes reopen and both hands rise into view. His hands come together low in the frame as his chin drops.",
+      "could_mean": [
+        "The lift gives the guests a moment of emphasis within the account of the celebrations."
+      ],
+      "also_could_be": [
+        "He is finishing a list. The same rise and fall of his hands appears at other phrase endings."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "t0": 21.5,
+      "t1": 25.5,
+      "ref": "m1",
+      "title": "Both hands frame “Independence Day”",
+      "observed": "His hands rise to either side of his tie, palms facing each other. He brings the fingertips together and lowers both hands out of view by about 24 seconds. His chin dips and stays down through a short pause. He blinks again just before starting the history of the holiday.",
+      "could_mean": [
+        "The hands draw attention to the holiday itself. The still beat afterward separates the celebrations from the question of what the day means."
+      ],
+      "also_could_be": [
+        "He often brings his hands back together between phrases. A breath or a new line on the prompter could account for the pause and blink."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "t0": 47.0,
+      "t1": 51.5,
+      "title": "Two hands for “for us,” one for “by us”",
+      "observed": "Both hands rise and fall together through the first half of the contrast. After they drop, his right hand comes back alone, fingers loosely curled, and beats downward as his chin dips on “by us.” He then holds still briefly.",
+      "could_mean": [
+        "The switch from a broad two-handed gesture to one compact beat gives the repeated sentence a distinct ending and puts weight on who decides."
+      ],
+      "also_could_be": [
+        "He also uses this right-hand beat when giving dates. The shorter closing phrase may simply take less movement."
+      ],
+      "confidence": "high"
+    },
+    {
+      "t0": 55.5,
+      "t1": 59.5,
+      "ref": "m2",
+      "title": "A turn and a raised hand on “nearly unthinkable”",
+      "observed": "He turns about 15 degrees to his right, near the limit of his turns in this clip. His brows lift and his open right hand rises beside his tie. He lowers the hand, dips his chin and faces forward again. His eyes are open at 59.1 seconds. The closely spaced blinks come later, around 62–65 seconds.",
+      "could_mean": [
+        "The turn and raised hand set “nearly unthinkable” apart from the preceding praise for the patriots’ bravery."
+      ],
+      "also_could_be": [
+        "He makes a similar turn and hand movement earlier on “no longer colonists.” This may be a practiced way of introducing a contrast."
+      ],
+      "confidence": "high"
+    },
+    {
+      "t0": 103.8,
+      "t1": 108.3,
+      "title": "Six blinks during the list of occupations",
+      "observed": "He blinks six times in just over four seconds, several times his usual pace. His eyes reopen between closures. His head turns to his right around “engineers” and comes back through center as the list continues.",
+      "could_mean": [
+        "The quick closures and turn may help mark successive items in a long list."
+      ],
+      "also_could_be": [
+        "Blinks can bunch together after sustained looking at a prompter. The timing alone gives little reason to single out any occupation."
+      ],
+      "confidence": "low"
+    },
+    {
+      "t0": 115.4,
+      "t1": 119.5,
+      "title": "A held beat after “we, the people”",
+      "observed": "He centers his face and holds his chin lower than usual through “we, the people.” After a brief pause, his chin rises sharply, his brows lift and he blinks twice. He turns slightly to his right as he finishes “our own.”",
+      "could_mean": [
+        "The change gives “must make” a clear start. It marks the shift from describing earlier generations to asking something of the audience."
+      ],
+      "also_could_be": [
+        "He regularly raises his chin when restarting after a breath. The close framing makes the movement particularly easy to see."
+      ],
+      "confidence": "high"
+    },
+    {
+      "t0": 128.9,
+      "t1": 134.3,
+      "title": "A steadier opening to the thanks",
+      "observed": "As he thanks the men and women of the military, he holds his face almost square to the camera for about three seconds, with only a small chin dip. There is a longer gap between blinks than during the list of occupations. As his head starts turning again, part of his right hand briefly enters the bottom of the picture.",
+      "could_mean": [
+        "The stillness gives the opening of the thanks a direct, personal quality."
+      ],
+      "also_could_be": [
+        "He may be following a short stretch of centered text. The close-up hides most of what his hands are doing."
+      ],
+      "confidence": "medium"
+    },
+    {
+      "t0": 146.8,
+      "t1": 150.7,
+      "title": "A held turn before “We are grateful”",
+      "observed": "From near center, he angles his face to his left during “write their own futures.” After a small adjustment he holds that angle through “because of you,” blinks, then turns back across center as the next sentence begins.",
+      "could_mean": [
+        "Holding the angle and then returning may separate the direct acknowledgment of “you” from the collective “we” that follows."
+      ],
+      "also_could_be": [
+        "Small changes of head angle recur throughout his delivery, including when he simply moves to the next sentence."
+      ],
+      "confidence": "low"
+    }
+  ],
+  "caveats": "This is a scripted teleprompter address with about 2 minutes 37 seconds of the speaker on screen. The near-frontal 720p view cuts tighter at 1:04.5, hiding most hand movements. The opening and closing graphics include silence. I checked sampled frames, the transcript, measured movements and audio silence intervals. Word timings are approximate, and I did not hear the vocal delivery. A single edited speech gives little basis for interpreting tiny eye movements or generalizing across settings or cultures. Confidence refers to how well the visible timing supports a reading of the delivery."
+}

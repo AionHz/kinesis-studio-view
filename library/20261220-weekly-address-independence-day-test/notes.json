@@ -1,0 +1,25 @@
+{
+  "author": "Claude Opus 5.5 via T3",
+  "created": "2026-12-20T15:20:00",
+  "summary": "A calm, rehearsed delivery of a scripted address. He reads to camera with a steady rhythm: frequent small nods mark emphasis, short brow raises land on key words, and his eyes keep returning to the lens even when his head turns. The engine found no look-aways, no self-touch and no shoulder tension. Changes against his own baseline are small and happen on emphasis words or long historical sentences, not on any particular topic. Overall this reads as a practised speaker in performance mode, which is what a teleprompter address looks like.",
+  "baseline": "Head turns of up to ±16° with the eyes compensating back to the camera (teleprompter pattern). About 21 blinks a minute, which is normal for someone speaking. Hands are mostly below the frame (visible 14% of the time). A naturally low brow sits at a resting 'furrow' of 0.63, so treat furrow readings for him as neutral.",
+  "moments": [
+    {
+      "t0": 21.5, "t1": 25.5, "ref": "m1",
+      "title": "Hands rise for the thesis line",
+      "observed": "Both hands come up into frame with a quick open-palm gesture as he says 'to remember what our Independence Day is all about', followed by a burst of four blinks in six seconds.",
+      "could_mean": ["Marking the central message of the speech with emphasis", "A planned delivery beat (speech coaching often places a gesture on the thesis)"],
+      "also_could_be": ["Blinks from reading a long line off the prompter", "Studio lights"],
+      "confidence": "medium"
+    },
+    {
+      "t0": 55.5, "t1": 64.5, "ref": "m2",
+      "title": "Brow lift on 'nearly unthinkable'",
+      "observed": "Brows lift sharply (peak 0.33 against a resting 0.00) on 'It was also nearly unthinkable', then blinking stays elevated for about 9 seconds through the 'kings and princes and emperors' passage.",
+      "could_mean": ["Emphasising surprise or weight, matching the meaning of the words", "Higher mental effort while delivering a dense historical sentence"],
+      "also_could_be": ["Normal expressive punctuation for this speaker", "Eye dryness or glare under studio lighting"],
+      "confidence": "medium"
+    }
+  ],
+  "caveats": "Scripted, rehearsed and read from a teleprompter, so this shows his performance style, not spontaneous reactions. One camera angle with hands mostly out of frame. The baseline comes from this clip alone. None of this indicates truth or deception; it describes delivery."
+}
