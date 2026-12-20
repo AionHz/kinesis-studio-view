@@ -1,0 +1,420 @@
+{
+  "author": "GPT-6.3 Astra via T3",
+  "created": "2026-12-20T21:14:01Z",
+  "summary": "He speaks mostly toward the camera, keeping his shoulders steady and marking phrases with his chin and hands. The quick holiday greeting gives way to broader, paired gestures as he explains Independence Day. A particularly clear contrast comes around 44–51 seconds, when a sweep across his chest gives way to a small one-handed beat on “by us.” In close-up, he holds still after “we, the people,” then lifts his chin and brows as he says what people must do. He begins thanking service members in a lower register and leaves a long beat between “because of you” and “We are grateful.”",
+  "baseline": "In this address his head usually faces nearly straight ahead, chin slightly down, with small turns that return toward center. The brows are usually level and the hands often rest at or below the bottom edge. His voice tends to lift at a new phrase and fall toward its end. The comparison is with his own delivery in these two shots. The opening and closing graphics provide no behavioral baseline.",
+  "report": {
+    "voice": "His median voiced pitch is 112 Hz and the typical recorded level on voiced sounds is −34.6 dBFS. The estimated pace centers on 2.7 words/s. Short words come quickly in the greeting, then the list of outings spreads out. He repeatedly leaves about a second of quiet before starting higher. At 74 s, “They fought a revolution” is about 36 Hz higher and 8 dB louder than the list before it. The last blessing drops to about 87 Hz. These are differences within this recording.",
+    "words": "The transcript counts eight uses of “we,” eight of “our” and three of “us.” The two uses of “I” introduce a holiday wish and personal thanks. “We” shifts from the hosts of a celebration to a national group, then “you” addresses service members. “No longer colonists” and “would not be determined for us” both set up contrasts. “Certain” describes the patriots. The repeated “their” and “all” organize lists. No clear filled pause or abandoned start stands out in the checked passages, though the transcript can omit them.",
+    "face": "He looks mostly toward the lens, with brief turns and a fairly steady brow between phrases. The corners of his mouth lift several times in the greeting as he forms words. The clearest brow lifts come during the introduction of military guests around 17.6 s and after “we, the people” around 118 s. Against roughly 21 blinks per minute of visible face, six cluster in four seconds during the occupations. Nearly five seconds pass without a detected blink as the thanks begin.",
+    "body": "His shoulders generally stay square to the camera. Small chin dips often finish phrases. In the wider shot he brings both hands up beside his tie, then sometimes uses his right hand alone for a smaller beat. The tracker sees a hand in about 40% of wide-shot samples and under 1% after the cut at 64.46 s. Fingers still enter the lower edge in close-up, so the later gesture rate is unknown.",
+    "congruence": "At 43.8–44.3 s a louder syllable, a right-hand sweep and a brow lift occur close together during “no longer colonists.” At 117.6 s the visible lift is much larger than the change in vocal pitch. Around 111 s the head moves side to side during an inclusive list. The words give little reason to read disagreement into that motion. Phrase timing and the camera angle can account for much of what lines up.",
+    "communication_style": "This address moves from a shared holiday scene to a history lesson, then to a request and direct thanks. He often builds a list and follows it with a short sentence. “Their lives, their fortunes, their sacred honor” gives way to “They fought a revolution.” Elsewhere he keeps most of a sentence intact and changes two small words, “for us” to “by us.” The hands make that contrast visible even with the sound off.",
+    "emotional_arc": [
+      {
+        "t0": 5.85,
+        "t1": 19.82,
+        "label": "Quick greeting and a lilting holiday list"
+      },
+      {
+        "t0": 19.82,
+        "t1": 40.64,
+        "label": "Paired hand beats introduce the history"
+      },
+      {
+        "t0": 40.64,
+        "t1": 65.04,
+        "label": "Sharper contrasts and short, separated claims"
+      },
+      {
+        "t0": 65.04,
+        "t1": 83.02,
+        "label": "A measured list and a louder conclusion"
+      },
+      {
+        "t0": 83.02,
+        "t1": 100.82,
+        "label": "Spaced descriptions of national ideals"
+      },
+      {
+        "t0": 100.82,
+        "t1": 115.5,
+        "label": "A high restart and a rolling list of people"
+      },
+      {
+        "t0": 115.5,
+        "t1": 128.92,
+        "label": "A held pause before the call to action"
+      },
+      {
+        "t0": 128.92,
+        "t1": 157.55,
+        "label": "Lower opening to the thanks, then direct address"
+      },
+      {
+        "t0": 157.55,
+        "t1": 161.12,
+        "label": "Two blessings and a lower finish"
+      }
+    ],
+    "key_takeaways": [
+      "At 44 s the voice, brows and right hand converge on “no longer colonists.” Watch the return to center for “We were Americans.”",
+      "At 47–51 s the repeated sentence changes from “for us” to “by us.” Two hands give way to one smaller beat.",
+      "At 117.6 s the chin and brows rise together after a pause. The voice stays at nearly the same pitch across the two phrases.",
+      "The close-up at 64.46 s hides most hand movements. Compare head and voice across the later passages."
+    ]
+  },
+  "moments": [
+    {
+      "t0": 7.04,
+      "t1": 14.5,
+      "ref": "m1",
+      "title": "A quick greeting opens into a list",
+      "channels": [
+        "voice",
+        "words",
+        "hands",
+        "body"
+      ],
+      "observed": "Both hands rise together around 8.8 s and drop back together. After a short gap around 10 s, his right hand comes up alone as he lists holiday activities. His chin dips and lifts. The estimated pace falls from about 4 words/s near 8 s to about 1.3 during the list.",
+      "could_mean": [
+        "The change gives the greeting momentum, then leaves room to picture each activity."
+      ],
+      "also_could_be": [
+        "Long words like “fireworks” and “reunions” also lower a word count, even at a similar syllable rate."
+      ],
+      "confidence": "medium",
+      "research": "Hyusein & Göksun (2024) describe hand beats that mark speech structure. Here the three-second pace window smooths over individual beats."
+    },
+    {
+      "t0": 15.5,
+      "t1": 19.15,
+      "ref": "m2",
+      "title": "The voice leads, the brows follow",
+      "channels": [
+        "voice",
+        "words",
+        "face",
+        "hands"
+      ],
+      "observed": "After “family reunions,” he starts “We celebrated…” with a brief pitch peak near 183 Hz at 15.8 s. Both hands open low in the frame. The brows lift most clearly about two seconds later, during the reference to military guests, then settle.",
+      "could_mean": [
+        "The higher start introduces a new scene. The later brow lift draws attention to who was there."
+      ],
+      "also_could_be": [
+        "Starting a sentence on a fresh breath and opening the eyes after a blink could produce much of this sequence."
+      ],
+      "confidence": "medium",
+      "research": "Gast (2023) describes brow movements near vocal accents. The two peaks here are too far apart to call them a single accent."
+    },
+    {
+      "t0": 21.5,
+      "t1": 25.25,
+      "ref": "m3",
+      "title": "Both hands frame Independence Day",
+      "channels": [
+        "hands",
+        "body",
+        "voice",
+        "words"
+      ],
+      "observed": "His hands rise on either side of his tie, palms facing each other, highest around 22.6 s. They come closer and drop by 24 s as his chin lowers. Pitch falls from about 123 to 92 Hz. He leaves just under a second of quiet after “all about.”",
+      "could_mean": [
+        "The paired gesture and pause set the question of what the holiday means apart from the list of festivities."
+      ],
+      "also_could_be": [
+        "He uses a similar two-handed shape elsewhere. The pause also gives him time to breathe."
+      ],
+      "confidence": "high",
+      "research": "Hyusein & Göksun (2024) support a rhythmic role for hand gestures. The shape alone has no fixed meaning."
+    },
+    {
+      "t0": 33.2,
+      "t1": 37.1,
+      "ref": "m4",
+      "title": "Repeated beats, then a stop at “equal”",
+      "channels": [
+        "words",
+        "voice",
+        "hands",
+        "body"
+      ],
+      "observed": "As he describes the declaration, both hands pulse up together more than once. Pitch briefly reaches 181 Hz around 34.8 s. The hands drop, his chin comes down and the phrase ending “created equal” gives way to about 0.9 s of quiet.",
+      "could_mean": [
+        "The repeated lifts build toward “equal.” The gap separates that claim from the freedoms that follow."
+      ],
+      "also_could_be": [
+        "The hands may simply keep time with stressed syllables, and the sentence offers an easy breathing point."
+      ],
+      "confidence": "high",
+      "research": "Hyusein & Göksun (2024) link beats to discourse structure. The pitch peak precedes the last hand drop, so the evidence supports a phrase-level pattern."
+    },
+    {
+      "t0": 42.55,
+      "t1": 46.4,
+      "ref": "m5",
+      "title": "A sweep through “no longer colonists”",
+      "channels": [
+        "voice",
+        "words",
+        "face",
+        "hands",
+        "body"
+      ],
+      "observed": "After “world,” he pauses, turns slightly to his right and sweeps his right hand across his tie. The recording reaches −21.3 dBFS at 44.04 s, about 13 dB above his voiced median. His brows peak around 44.24 s. He faces forward again for the short “We were Americans.”",
+      "could_mean": [
+        "Several cues underline the change from one name for the group to another. The separate sentence gives “Americans” its own beat."
+      ],
+      "also_could_be": [
+        "A strong vowel can raise the recorded level. The sweep could mark the entire clause, and the word boundaries are approximate."
+      ],
+      "confidence": "high",
+      "research": "Gast (2023) supports brow movements as visual emphasis. The timing supports “no longer” as a phrase, with too little precision to single out “no.”"
+    },
+    {
+      "t0": 47,
+      "t1": 51.55,
+      "title": "Two hands for “for us,” one for “by us”",
+      "channels": [
+        "words",
+        "hands",
+        "body",
+        "voice"
+      ],
+      "observed": "Both hands rise and fall through “determined for us.” On the repeated wording his right hand alone makes a smaller beat, then his chin dips. Median voiced pitch falls from about 115 Hz in the first part to 101 Hz in the second.",
+      "could_mean": [
+        "Repeating the sentence with a smaller finishing movement makes the switch from “for” to “by” easy to follow."
+      ],
+      "also_could_be": [
+        "The shorter second clause could naturally take a smaller gesture and finish lower in pitch."
+      ],
+      "confidence": "high",
+      "research": "Hyusein & Göksun (2024) describe gestures marking speech structure. The contrast comes from the repeated words, with no specific meaning assigned to either hand."
+    },
+    {
+      "t0": 55.45,
+      "t1": 57.3,
+      "title": "A turn on “nearly unthinkable”",
+      "channels": [
+        "voice",
+        "words",
+        "face",
+        "body",
+        "hands"
+      ],
+      "observed": "After a gap of about a second, he turns to his right, lifts his brows and brings his right hand up with fingers apart. Pitch reaches about 161 Hz at 56.1 s. The hand drops and the chin lowers by the end of the short sentence.",
+      "could_mean": [
+        "The change in angle and higher pitch set “nearly unthinkable” apart from the preceding description of bravery."
+      ],
+      "also_could_be": [
+        "A fresh sentence can start higher, and turning the head changes how much of each brow the camera sees."
+      ],
+      "confidence": "medium",
+      "research": "Gast (2023) describes brow lifts near pitch accents. Barrett et al. (2019) caution that the same facial movement can occur in different contexts."
+    },
+    {
+      "t0": 61.15,
+      "t1": 66,
+      "ref": "m6",
+      "title": "A quiet gap spans the camera cut",
+      "channels": [
+        "words",
+        "hands",
+        "eyes",
+        "voice"
+      ],
+      "observed": "He makes small right-hand beats with thumb and finger close together while describing what the patriots were “certain” of. Three brief eye closures precede the cut at 64.46 s and another follows it. The track is quiet from about 64.0 to 65.0 s. “And to achieve it” begins in close-up with a rise in pitch.",
+      "could_mean": [
+        "The pause separates what the patriots believed from what the next sentence says they did."
+      ],
+      "also_could_be": [
+        "An edit could set the gap. The new framing excludes most of the hands, and the eye closures may be ordinary blinking."
+      ],
+      "confidence": "medium",
+      "research": "Tomashin et al. (2025) describe several influences on blinking. The cut interrupts the visual sequence, and “certain” refers to the patriots."
+    },
+    {
+      "t0": 70.2,
+      "t1": 74.9,
+      "ref": "m7",
+      "title": "Three items, then one short sentence",
+      "channels": [
+        "voice",
+        "words",
+        "body",
+        "hands"
+      ],
+      "observed": "He repeats “their” before “lives,” “fortunes” and “sacred honor.” His chin dips and part of his right hand enters the lower edge around 72.3 s. After about 0.9 s of quiet, “They fought a revolution” comes in higher and louder. Median pitch goes from 111 to 147 Hz and voiced level from −36 to −28 dBFS.",
+      "could_mean": [
+        "The gap and stronger restart give the short sentence the sound of a conclusion to the list."
+      ],
+      "also_could_be": [
+        "A breath between sentences and the different vowels in the two phrases can also change pitch and level."
+      ],
+      "confidence": "high",
+      "research": "Van Puyvelde et al. (2018) distinguish pitch and vocal level. Both change here, though recorded level also depends on the microphone and processing."
+    },
+    {
+      "t0": 98.45,
+      "t1": 103.35,
+      "ref": "m8",
+      "title": "A long pause before “Generations”",
+      "channels": [
+        "voice",
+        "words",
+        "eyes",
+        "body"
+      ],
+      "observed": "His head stays slightly tilted as he finishes “those ideals.” The track is quiet from about 99.5 to 100.8 s. He blinks near the end of the gap, opens his eyes and starts “Generations of Americans” with pitch briefly near 185 Hz before it settles close to baseline.",
+      "could_mean": [
+        "The pause and high restart introduce the people who put the ideals into practice."
+      ],
+      "also_could_be": [
+        "He may be taking a breath at a paragraph break. A single blink in this gap is unremarkable."
+      ],
+      "confidence": "high",
+      "research": "Bortfeld et al. (2001) studied disfluency and planning in conversation. A clean break in a prepared address gives little basis for inferring a search for words."
+    },
+    {
+      "t0": 103.85,
+      "t1": 109.05,
+      "title": "Six blinks through the occupations",
+      "channels": [
+        "eyes",
+        "voice",
+        "words",
+        "body"
+      ],
+      "observed": "Six distinct eye closures begin between 104.0 and 108.0 s as he lists farmers, teachers, engineers, laborers, entrepreneurs and elected leaders. He turns slightly to his right and back. Pitch lifts briefly near 107.6 s, but the list’s median is about 111 Hz.",
+      "could_mean": [
+        "The quick series of blinks stands out against his usual 21 per visible minute. The repeated pairs of occupations give this stretch a regular rhythm."
+      ],
+      "also_could_be": [
+        "Normal variation, dry eyes or the demands of looking toward a fixed point could produce the same cluster."
+      ],
+      "confidence": "low",
+      "research": "Magliacano et al. (2020) and Tomashin et al. (2025) describe task-dependent blink changes. Six closures are visible, but their cause is unclear."
+    },
+    {
+      "t0": 109.55,
+      "t1": 114.5,
+      "ref": "m9",
+      "title": "A small side-to-side movement through “all”",
+      "channels": [
+        "body",
+        "voice",
+        "words",
+        "hands"
+      ],
+      "observed": "“People from all walks of life” begins with a pitch peak near 188 Hz. Fingertips briefly enter at the bottom. His head moves a few degrees to one side, across to the other and back around 111–112 s as he continues “from all parts of the world.” He repeats “all” once more.",
+      "could_mean": [
+        "The movement may keep time as the wording widens from occupations to people everywhere."
+      ],
+      "also_could_be": [
+        "He could simply be shifting his head back toward center. There is no verbal rejection in the passage."
+      ],
+      "confidence": "medium",
+      "research": "Moretti & Greco (2018) describe associations between head movement and response types. This is a continuous list, so movement direction alone carries little weight."
+    },
+    {
+      "t0": 115.48,
+      "t1": 119.35,
+      "title": "The chin lifts after “we, the people”",
+      "channels": [
+        "words",
+        "voice",
+        "face",
+        "body"
+      ],
+      "observed": "He holds his chin down through “we, the people” and leaves about 0.7 s of quiet. As “must make their task our own” begins, his chin rises and his brows lift together, peaking near 118.1 s. Median voice pitch barely changes across the gap, about 119 to 117 Hz.",
+      "could_mean": [
+        "The face and the pause do most of the work here. They separate the people being addressed from what they are asked to do."
+      ],
+      "also_could_be": [
+        "He could be straightening his head for the next line. That change in angle also alters the apparent brow position."
+      ],
+      "confidence": "high",
+      "research": "Witkower et al. (2022) show that head angle affects brow appearance. The coordinated movement is clearer than any interpretation of the brows alone."
+    },
+    {
+      "t0": 127.7,
+      "t1": 134.88,
+      "title": "“I want to say” opens the thanks",
+      "channels": [
+        "voice",
+        "words",
+        "eyes",
+        "face"
+      ],
+      "observed": "After “future generations” there is about 1.2 s of quiet. He switches to “I want to say a special word of thanks.” His brows stay nearly level and no full blink registers from the restart at 128.9 s until 133.8 s. Median pitch is about 98 Hz, while the pace estimate rises above 3.5 words/s.",
+      "could_mean": [
+        "The lower voice and more continuous phrasing give the thanks a different sound from the preceding call to action."
+      ],
+      "also_could_be": [
+        "A prepared sentence with many short words raises the word count. Several seconds between blinks also occur elsewhere."
+      ],
+      "confidence": "medium",
+      "research": "Tomashin et al. (2025) describe normal variation in blinking. The first-person wording identifies the speaker giving thanks, with no broader inference from pronoun frequency."
+    },
+    {
+      "t0": 135.9,
+      "t1": 140.7,
+      "ref": "m10",
+      "title": "A downward beat at “home and abroad”",
+      "channels": [
+        "words",
+        "voice",
+        "body"
+      ],
+      "observed": "He addresses the service members as “you.” His chin starts high, lowers through “at home and abroad” and stays down through a short gap. Voice pitch falls from about 144 Hz near 136.3 s to 73 Hz near 137.6 s, then rises again as the next clause starts.",
+      "could_mean": [
+        "The chin and voice mark the end of the first item in a sequence of acknowledgments."
+      ],
+      "also_could_be": [
+        "Pitch often falls at a clause ending. The lowest brief estimate may also be sensitive to the sound being voiced."
+      ],
+      "confidence": "medium",
+      "research": "Van Puyvelde et al. (2018) discuss vocal pitch production. A short low estimate gives less information than the broader fall and restart."
+    },
+    {
+      "t0": 146.95,
+      "t1": 152.25,
+      "title": "A held turn between “you” and “we”",
+      "channels": [
+        "body",
+        "voice",
+        "words"
+      ],
+      "observed": "During “because of you” he turns slightly to his left and holds the angle through about 1.1 s of quiet. He turns back through center as “We are grateful” begins. The voiced levels on either side are almost identical, around −35 dBFS.",
+      "could_mean": [
+        "The pause lets “you” stand on its own before he speaks for the group offering thanks."
+      ],
+      "also_could_be": [
+        "This could be a comfortable head position held while taking a breath. The recording gives no view of what is beside the lens."
+      ],
+      "confidence": "high",
+      "research": "This reading rests on the wording and measured gap. The head turn establishes timing, with no independent evidence of a change in attention."
+    },
+    {
+      "t0": 157.54,
+      "t1": 161.55,
+      "title": "Two parts to the sign-off",
+      "channels": [
+        "voice",
+        "words",
+        "body",
+        "face"
+      ],
+      "observed": "He finishes “God bless you all” with his chin slightly down, pauses for about 0.7 s and raises it during the second blessing. Median pitch goes from roughly 106 to 87 Hz and the voiced level falls by about 6 dB. His lips close before the end graphic.",
+      "could_mean": [
+        "The repeated blessing and lower final phrase give the address a distinct ending."
+      ],
+      "also_could_be": [
+        "The familiar wording supplies its own cadence, and vocal level can taper toward the end of a breath."
+      ],
+      "confidence": "high",
+      "research": "Van Puyvelde et al. (2018) distinguish vocal pitch from level. Both decline within the same shot. The following graphic is excluded."
+    }
+  ],
+  "caveats": "This is one prepared, edited address with about 155 seconds of speech and pauses. It offers no spontaneous exchange or audience reaction. The 720p frontal view cuts from the title at 5.24 s, moves closer at 64.46 s and ends on graphics at 161.63 s. Exact gaze targets, off-camera prompts, most later hand movements and the lower body are unavailable. Head angle, speech sounds and compression affect facial and voice estimates. I checked sampled frames, audio levels, pitch and short-window speech recognition. Direct listening was unavailable. Word times can drift into pauses, so quoted phrases locate passages approximately. The research notes draw on the studio evidence guide. Confidence describes the delivery pattern and its reading in context. Cultural conventions and individual habits can change how a gesture reads."
+}

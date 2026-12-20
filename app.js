@@ -1,7 +1,7 @@
 /* Kinesis Studio viewer. Plain JS, no build step. */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const LANE_COLOR = { eyes: "var(--eyes)", face: "var(--face)", hands: "var(--hands)", body: "var(--body)", voice: "var(--voice)" };
+const LANE_COLOR = { eyes: "var(--eyes)", face: "var(--face)", hands: "var(--hands)", body: "var(--body)", voice: "var(--voice)", words: "var(--words)", congruence: "var(--sync)" };
 const CSS = getComputedStyle(document.documentElement);
 const col = (name) => CSS.getPropertyValue(`--${name}`).trim();
 const BS_NAMES = {
@@ -25,11 +25,18 @@ const video = $("#video"), canvas = $("#overlay"), ctx = canvas.getContext("2d")
 const fmt = (t) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-const listClips = async () => (await getJSON("api/clips")) || (await getJSON("clips.json"));
+let staticSite = false;
+async function listClips() {
+  const clips = await getJSON("api/clips");
+  if (clips) return clips;
+  const manifest = await getJSON("clips.json");
+  staticSite = !!manifest;
+  return manifest;
+}
 
 /* ---------------------------------------------------------------- library */
-async function loadLibrary() {
-  S.clips = (await listClips()) || [];
+async function loadLibrary(fresh, restore) {
+  S.clips = fresh || (await listClips()) || [];
   $("#clipCount").textContent = S.clips.length ? `· ${S.clips.length}` : "";
   $("#clipList").innerHTML = S.clips.map((c) => `
     <a class="clip" href="#${esc(c.id)}" data-id="${esc(c.id)}">
@@ -38,21 +45,23 @@ async function loadLibrary() {
       <div class="m">${c.status === "ready" ? `${fmt(c.duration)} · ${c.moment_count} moments` : `<span class="badge busy">${esc(c.status)}</span>`}
       ${c.has_notes?.length ? '<span class="badge read">read</span>' : ""}</div></div>
     </a>`).join("") || '<p class="none" style="padding:8px">Nothing analysed yet.</p>';
-  route();
+  $("#mobileClips").innerHTML = S.clips.map(c => `<option value="${esc(c.id)}" ${c.status === "ready" ? "" : "disabled"}>${esc(c.title)}</option>`).join("");
+  route(restore);
 }
 
-function route() {
+$("#mobileClips").onchange = e => { location.hash = e.target.value; };
+function route(restore) {
   // #<clip-id> or #<clip-id>@<seconds> (deep link to a moment)
   const [rawId, at] = decodeURIComponent(location.hash.slice(1)).split("@");
-  const id = rawId || S.clips.find((c) => c.status === "ready")?.id;
+  const id = rawId || restore?.id || S.clips.find((c) => c.status === "ready")?.id;
   $$(".clip").forEach((a) => a.classList.toggle("on", a.dataset.id === id));
-  if (at) video.addEventListener("loadedmetadata", () => seek(+at), { once: true });
-  if (id && id !== S.clip?.id) loadClip(id);
+  $("#mobileClips").value = id || "";
+  if (id && (id !== S.clip?.id || restore)) loadClip(id, restore?.id === id ? restore.time : at);
   else if (at && S.clip) seek(+at);
 }
-window.addEventListener("hashchange", route);
+window.addEventListener("hashchange", () => route());
 
-async function loadClip(id) {
+async function loadClip(id, start) {
   const meta = S.clips.find((c) => c.id === id);
   if (!meta || meta.status !== "ready") return;
   const base = `library/${encodeURIComponent(id)}/`;
@@ -68,7 +77,12 @@ async function loadClip(id) {
   $("#clipTitle").textContent = meta.title;
   document.title = `${meta.title} · Kinesis Studio`;
   video.src = base + "video.mp4";
-  renderTimeline(); renderTranscript(); renderMoments(); renderRead(); renderBaseline(); drawSignal();
+  video.onloadedmetadata = start == null ? null : () => seek(+start);
+  for (const o of $("#signalPick").options) o.disabled = o.value !== "look" && !sig[o.value];
+  if ($("#signalPick").selectedOptions[0].disabled) $("#signalPick").value = "look";
+  lastWord = -1;
+  renderTimeline(); renderTranscript(); renderMoments(); renderRead(); renderReport(); renderBaseline();
+  $$(".pane, #stage, #transcript").forEach(p => p.scrollTop = 0);
   tick(true);
 }
 
@@ -180,8 +194,35 @@ function arrow(x1, y1, x2, y2, c) {
 /* ---------------------------------------------------------------- timeline */
 function pct(t) { return `${(Math.max(0, Math.min(t, S.clip.duration)) / S.clip.duration) * 100}%`; }
 
+const arcColors = ["#75c6fd", "#bb9aff", "#ffb86e", "#68dfc1", "#fb91ad"];
+const wordColors = { filler: "var(--filler)", hedge: "var(--hedge)", certainty: "var(--certainty)" };
+function arcPhases() {
+  return (currentNotes()?.report?.emotional_arc || [])
+    .filter(a => Number.isFinite(a.t0) && Number.isFinite(a.t1))
+    .map(a => ({ ...a, t0: Math.max(0, a.t0), t1: Math.min(a.t1, S.clip.duration) }))
+    .filter(a => a.t1 > a.t0);
+}
 function renderTimeline() {
+  $$(".cut", $("#lanes")).forEach(el => el.remove());
   $$(".lane[data-lane]").forEach((l) => (l.innerHTML = ""));
+  const arc = $('.lane[data-lane="arc"]'), phases = arcPhases();
+  arc.hidden = $(".arc-label").hidden = !phases.length;
+  phases.forEach((a, i) => {
+    const d = document.createElement("div");
+    d.className = "ev";
+    Object.assign(d.style, {left: pct(a.t0), width: pct(Math.min(a.t1, S.clip.duration)-a.t0), background: arcColors[i % arcColors.length]});
+    d.dataset.t = a.t0;
+    d.dataset.tip = JSON.stringify({title: a.label, time: fmt(a.t0) + "–" + fmt(a.t1)});
+    arc.appendChild(d);
+  });
+  for (const t of S.clip.cuts || []) {
+    const d = document.createElement("div");
+    d.className = "cut"; d.style.left = pct(t); d.dataset.t = t;
+    d.dataset.tip = JSON.stringify({title: "Shot change", time: fmt(t), detail: "Framing and visibility may change."});
+    $("#lanes").appendChild(d);
+  }
+  const voice = $('.lane[data-lane="voice"]');
+  voice.innerHTML = '<canvas id="voiceCanvas"></canvas>';
   for (const e of S.ev.events) {
     const lane = $(`.lane[data-lane="${e.lane}"]`);
     if (!lane) continue;
@@ -189,7 +230,8 @@ function renderTimeline() {
     d.className = "ev";
     d.style.left = pct(e.t0);
     d.style.width = `calc(${pct(e.t1 - e.t0 + 0.0001)} )`;
-    d.style.background = LANE_COLOR[e.lane];
+    d.classList.toggle("pause-mark", e.type === "pause");
+    d.style.background = wordColors[e.type] || (e.type === "pause" ? "var(--pause)" : LANE_COLOR[e.lane]);
     d.style.opacity = 0.45 + 0.5 * e.strength;
     d.dataset.tip = JSON.stringify({ title: e.label, time: `${fmt(e.t0)}–${fmt(e.t1)}`, detail: e.detail, words: e.words });
     d.dataset.t = e.t0;
@@ -212,6 +254,7 @@ function renderTimeline() {
     d.dataset.tip = JSON.stringify({ title: `Read: ${n.title}`, time: fmt(n.t0), detail: n.observed });
     ml.appendChild(d);
   }
+  drawSignal();
 }
 
 const lanesEl = $("#lanes"), tip = $("#tip");
@@ -227,12 +270,40 @@ lanesEl.addEventListener("mousemove", (e) => {
   const o = JSON.parse(d), r = lanesEl.getBoundingClientRect();
   tip.innerHTML = `<b>${esc(o.title)}</b><span class="muted">${esc(o.time)}</span>${o.detail ? `<div>${esc(o.detail)}</div>` : ""}${o.words ? `<div class="w">“${esc(o.words)}”</div>` : ""}`;
   tip.hidden = false;
-  tip.style.left = `${Math.min(Math.max(e.clientX - r.left - 60, 0), r.width - 280)}px`;
+  tip.style.left = `${Math.max(0, Math.min(e.clientX - r.left - 60, r.width - tip.offsetWidth))}px`;
   tip.style.top = "auto";
 });
 lanesEl.addEventListener("mouseleave", () => (tip.hidden = true));
 
+function drawVoice() {
+  const c = $("#voiceCanvas"), w = c.clientWidth, h = c.clientHeight, ratio = devicePixelRatio || 1;
+  c.width = w * ratio; c.height = h * ratio;
+  if (!S.sig.f0_hz) return;
+  const g = c.getContext("2d");
+  g.scale(ratio, ratio);
+  const center = S.ev.baseline.f0_hz || 150;
+  const x = i => w * S.sig.t[i] / S.clip.duration;
+  g.fillStyle = col("level");
+  g.globalAlpha = .48;
+  S.sig.loudness_dbfs.forEach((v, i) => {
+    if (v == null) return;
+    const y = h * Math.max(0, Math.min(1, (v+70)/55));
+    g.fillRect(x(i), h-y, Math.max(1, w/S.sig.t.length), y);
+  });
+  g.globalAlpha = 1; g.strokeStyle = col("voice"); g.lineWidth = 1.3; g.beginPath();
+  let prev = false;
+  S.sig.f0_hz.forEach((v, i) => {
+    if (!v) { prev = false; return; }
+    const y = h/2 - clamp(Math.log2(v/center)/.72) * (h/2-2);
+    if (prev) g.lineTo(x(i), y);
+    else { g.moveTo(x(i), y); g.lineTo(x(i)+.7, y); }
+    prev = true;
+  });
+  g.stroke();
+}
+
 function drawSignal() {
+  drawVoice();
   const c = $("#sigCanvas"), dpr = devicePixelRatio || 1, W = c.clientWidth, H = c.clientHeight;
   c.width = W * dpr; c.height = H * dpr;
   const g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
@@ -240,6 +311,7 @@ function drawSignal() {
   let vals;
   if (key === "look") vals = s.t.map((_, i) => s.yaw[i] == null ? null : Math.hypot((s.gaze_x[i] - S.base.gaze_x) * 40 + (s.yaw[i] - S.base.yaw), (s.gaze_y[i] - S.base.gaze_y) * 30 - (s.pitch[i] - S.base.pitch)));
   else vals = s[key];
+  if (!vals) return;
   const v = vals.filter((x) => x != null);
   if (!v.length) return;
   let lo = Math.min(...v), hi = Math.max(...v);
@@ -259,15 +331,15 @@ function drawSignal() {
   g.stroke();
 }
 $("#signalPick").addEventListener("change", drawSignal);
-window.addEventListener("resize", () => { if (S.clip) { drawSignal(); tick(true); } });
+window.addEventListener("resize", () => { if (S.clip) { lastWord = -1; drawSignal(); tick(true); } });
 
 /* ---------------------------------------------------------------- transcript */
 function renderTranscript() {
   const words = S.tr?.words || [];
   const hot = (w) => S.ev.moments.some((m) => w.t1 >= m.t0 && w.t0 <= m.t1);
   $("#transcript").innerHTML = words.length
-    ? words.map((w, k) => `<span data-k="${k}" data-t="${w.t0}" class="${hot(w) ? "hot" : ""} ${w.p < 0.5 ? "low" : ""}">${esc(w.w)}</span>`).join(" ")
-    : '<span class="none">No speech found in this clip.</span>';
+    ? words.map((w, k) => `<span data-k="${k}" data-t="${w.t0}" title="${esc((w.tags || []).join(", ").replaceAll("_", " "))}" class="${(w.tags || []).filter(tag => wordColors[tag]).join(" ")} ${hot(w) ? "hot" : ""} ${w.p < 0.5 ? "low" : ""}">${esc(w.w)}</span>`).join(" ")
+    : `<span class="none">${S.tr ? "No speech found in this clip." : "Transcript unavailable."}</span>`;
 }
 $("#transcript").addEventListener("click", (e) => { if (e.target.dataset.t) seek(+e.target.dataset.t); });
 let lastWord = -1;
@@ -291,6 +363,7 @@ function updateTranscript(t) {
 /* ---------------------------------------------------------------- side panel */
 function renderBaseline() {
   const b = S.ev.baseline, label = {
+    f0_hz: "Pitch · Hz", loudness_dbfs: "Level · dBFS", words_sec: "Pace · words/s", hnr_db: "Harmonicity · dB", jitter_pct: "Jitter", shimmer_pct: "Shimmer",
     blink_rate_per_min: "Blinks / min", yaw_center: "Head turn centre", pitch_center: "Head tilt centre", brow_furrow: "Brow furrow (resting)",
     brow_raise: "Brow raise (resting)", lip_press: "Lip press (resting)", hands_visible_pct: "Hands in view", shoulder_gap: "Shoulder height",
   };
@@ -317,6 +390,12 @@ function updateNow(i, t) {
   const bs = Object.entries(rec.bs || {}).filter(([k]) => !SKIP_BS.test(k)).sort((a, b) => b[1] - a[1]).slice(0, 7);
   $("#bsBars").innerHTML = bs.length ? bs.map(([k, v]) => `<div class="b"><span>${esc(BS_NAMES[k] || k)}</span><div class="track"><div class="fill" style="width:${v * 100}%"></div></div><span class="n">${Math.round(v * 100)}</span></div>`).join("") : '<p class="none">Neutral / no face.</p>';
 
+  $("#voiceCard").hidden = !s.voiced;
+  if (s.voiced) {
+    const value = (key, unit) => s[key]?.[i] == null ? "—" : s[key][i].toFixed(1) + " " + unit;
+    $("#voiceNow").innerHTML = `<dt>Pitch</dt><dd>${s.voiced[i] ? value("f0_hz", "Hz") : "Unvoiced"}</dd>
+      <dt>Level</dt><dd>${value("loudness_dbfs", "dBFS")}</dd><dt>Pace</dt><dd>${value("words_sec", "words/s")}</dd>`;
+  }
   const act = activeEvents(t);
   $("#activeEvents").innerHTML = act.length ? act.map((e) => `<div class="a"><i style="background:${LANE_COLOR[e.lane]}"></i><div>${esc(e.label)}<small>${esc(e.detail)}</small></div></div>`).join("") : '<p class="none">Nothing unusual against their baseline.</p>';
   $("#chips").innerHTML = S.layers.has("chips") ? act.slice(0, 5).map((e) => `<div class="chip" style="border-color:${LANE_COLOR[e.lane]}"><i style="background:${LANE_COLOR[e.lane]}"></i>${esc(e.label)}</div>`).join("") : "";
@@ -334,9 +413,10 @@ function renderMoments() {
   if (notes?.moments?.length) {
     html += `<div class="sec-label">The read · ${esc(notes.author || S.noteKey)}</div>`;
     html += notes.moments.map((n) => `
-      <div class="moment note" data-t0="${n.t0}" data-t1="${n.t1 ?? n.t0 + 3}">
+      <div class="moment note" data-t0="${+n.t0}" data-t1="${+(n.t1 ?? (+n.t0 + 3))}">
         <div class="h"><b>${esc(n.title)}</b><span class="tm">${fmt(n.t0)}</span></div>
-        ${row("Observed", n.observed)}${rowList("Could mean", n.could_mean)}${rowList("Also could be", n.also_could_be)}
+        ${row("Channels", Array.isArray(n.channels) ? n.channels.join(" · ") : n.channels)}
+        ${row("Observed", n.observed)}${row("Evidence", n.research)}${rowList("Could mean", n.could_mean)}${rowList("Also could be", n.also_could_be)}
         <div class="row"><span class="conf">confidence: ${esc(n.confidence || "?")}</span></div>
       </div>`).join("");
   }
@@ -358,6 +438,55 @@ const rowList = (k, v) => (v?.length ? `<div class="row"><b>${k}</b><ul>${v.map(
 const dedupe = (a) => [...new Set(a)];
 $("#momentList").addEventListener("click", (e) => { const m = e.target.closest(".moment"); if (m) seek(+m.dataset.t0); });
 
+function renderReport() {
+  const notes = currentNotes(), r = notes?.report || {}, b = S.ev.baseline;
+  const lex = S.tr?.lexical, counts = lex?.counts, events = S.ev.events;
+  const count = type => events.filter(e => e.type === type).length;
+  const links = events.filter(e => e.lane === "congruence");
+  const phases = arcPhases();
+  const metrics = [[b.f0_hz, "Hz · median"], [b.words_sec, "words / sec"], [lex?.word_count ?? S.tr?.words?.length, "words"]];
+  if (!S.sig.voiced) metrics.splice(0, 2, [S.clip.moment_count, "moments"], [S.clip.face_found_pct + "%", "face visible"]);
+  const sections = [
+    ["voice", "Voice", b.f0_hz ? `${count("pitch_rise")} pitch rises and ${count("pitch_drop")} drops against this clip’s median. ${count("flat_pitch")} stretches of steady pitch and ${count("pause")} long pauses. Median voiced level was ${b.loudness_dbfs} dBFS.` : ""],
+    ["words", "Words", counts ? `${counts.first_plural} plural first-person references (we, us, our) and ${counts.first_singular} singular (I, me, my). ${counts.negation} negations and ${counts.repeat} possible restarts.` : ""],
+    ["face", "Face & gaze", `Face visible in ${S.clip.face_found_pct}% of frames. ${b.blink_rate_per_min} blinks per visible minute, with ${count("blink_burst")} bursts and ${count("brow_raise")} brow lifts.`],
+    ["body", "Body & hands", `Hands visible in ${b.hands_visible_pct}% of frames. ${count("nod")} nods and ${count("shake")} side-to-side head movement${count("shake") === 1 ? "" : "s"} detected.`],
+    ["congruence", "How the channels line up", lex && !links.length ? "No close matches passed the timing and visibility checks." : ""],
+    ["communication_style", "Communication style", ""],
+  ];
+  const jump = (t, text, color) => `<button class="jump" data-t="${+t}" style="--mark:${color}"><time>${fmt(+t)}</time><span>${esc(text)}</span></button>`;
+  const summary = r.key_takeaways?.length
+    ? `<h3>Key takeaways</h3><ul>${r.key_takeaways.map(v => `<li>${esc(v)}</li>`).join("")}</ul>`
+    : notes?.summary ? `<h3>Summary</h3><p>${esc(notes.summary)}</p>` : "";
+  $("#reportPane").innerHTML = `
+    <div class="report-head">
+      <div class="eyebrow">${notes ? esc(notes.author || "Clip read") : "Measured overview"}</div>
+      <h2>${esc(S.clip.title)}</h2>
+      <div class="stats">${metrics.map(([value, unit]) => `<div><strong>${value ?? "—"}</strong>${unit}</div>`).join("")}</div>
+    </div>
+    ${summary ? `<article>${summary}</article>` : ""}
+    ${phases.length ? `<article><h3>Emotional arc</h3>${phases.map((a, i) => jump(a.t0, a.label, arcColors[i % arcColors.length])).join("")}</article>` : ""}
+    ${sections.map(([key, title, fallback]) => {
+      const text = r[key] || fallback;
+      let extra = "";
+      if (key === "words" && lex) extra = `<div class="lexical">${Object.keys(wordColors).map(k =>
+        `<span class="${k}" title="${lex.per_min[k]} per minute">${k} · ${counts[k]}</span>`).join("")}</div>`;
+      if (key === "congruence") extra = links.map(e => jump(e.t0, e.detail, "var(--sync)")).join("");
+      if (!text && !extra) return "";
+      const color = LANE_COLOR[key] || "var(--accent)";
+      return `<article><h3 style="--mark:${color}">${title}</h3>${text ? `<p>${esc(text)}</p>` : ""}${extra}</article>`;
+    }).join("")}
+    ${S.clip.cuts?.length ? `<article><h3>Shot changes</h3><div class="cut-links">${S.clip.cuts.map(t => `<button data-t="${+t}">${fmt(t)}</button>`).join("")}</div></article>` : ""}
+    <article><h3>Reading limits</h3><p>${esc(notes?.caveats || "Word times are estimates. Editing, framing and recording quality can change the signals. Coinciding cues alone cannot tell us someone’s intent.")}</p>
+    ${!notes?.report ? '<p class="hint">An authored report can add delivery style, takeaways and an emotional arc.</p>' : ""}</article>`;
+}
+$("#reportPane").addEventListener("click", e => {
+  const target = e.target.closest("button[data-t]");
+  if (!target) return;
+  seek(+target.dataset.t);
+  if (matchMedia("(max-width: 1100px)").matches) $("#videoWrap").scrollIntoView({block: "center"});
+});
+
 function renderRead() {
   const keys = Object.keys(S.notes);
   const n = currentNotes();
@@ -369,12 +498,12 @@ function renderRead() {
     return;
   }
   pane.innerHTML = `<div class="read">
-    ${keys.length > 1 ? `<div class="src">${keys.map((k) => `<button data-k="${k}" class="${k === S.noteKey ? "on" : ""}">${esc(S.notes[k]?.author || k)}</button>`).join("")}</div>` : ""}
+    ${keys.length > 1 ? `<div class="src">${keys.map((k) => `<button data-k="${esc(k)}" class="${k === S.noteKey ? "on" : ""}">${esc(S.notes[k]?.author || k)}</button>`).join("")}</div>` : ""}
     <div class="card"><h3>Summary</h3><div class="by">${esc(n.author || "")}${n.created ? " · " + esc(n.created.slice(0, 16).replace("T", " ")) : ""}</div><p>${esc(n.summary)}</p></div>
     ${n.baseline ? `<div class="card"><h3>Baseline</h3><p>${esc(n.baseline)}</p></div>` : ""}
     ${n.caveats ? `<div class="card"><h3>Limits of this read</h3><p>${esc(n.caveats)}</p></div>` : ""}
     <p class="hint">AI interpretation of measured behaviour. Hypotheses, not facts about honesty or character.</p></div>`;
-  $$(".src button", pane).forEach((b) => b.addEventListener("click", () => { S.noteKey = b.dataset.k; renderRead(); renderMoments(); renderTimeline(); }));
+  $$(".src button", pane).forEach((b) => b.addEventListener("click", () => { S.noteKey = b.dataset.k; renderRead(); renderReport(); renderMoments(); renderTimeline(); }));
 }
 
 $$(".tabs button").forEach((b) => b.addEventListener("click", () => {
@@ -414,7 +543,7 @@ function jumpMoment(dir) {
 $("#nextMoment").addEventListener("click", () => jumpMoment(1));
 $("#prevMoment").addEventListener("click", () => jumpMoment(-1));
 document.addEventListener("keydown", (e) => {
-  if (!S.clip || e.target.closest("select")) return;
+  if (!S.clip || e.target.closest("select,button")) return;
   const k = e.key;
   if (k === " ") { e.preventDefault(); video.paused ? video.play() : video.pause(); }
   else if (k === "ArrowRight") seek(video.currentTime + 2);
@@ -427,12 +556,11 @@ document.addEventListener("keydown", (e) => {
 
 loadLibrary();
 setInterval(async () => { // pick up new clips / new reads written from T3
-  const fresh = (await listClips()) || [];
+  if (staticSite) return;
+  const fresh = await listClips();
+  if (!fresh) return;
   const sig = (l) => l.map((c) => c.id + c.status + (c.has_notes || []).join() + c.mtime).join("|");
   if (sig(fresh) !== sig(S.clips)) {
-    const cur = S.clip?.id, at = video.currentTime;
-    video.addEventListener("loadedmetadata", () => { if (S.clip?.id === cur) seek(at); }, { once: true });
-    S.clip = null; await loadLibrary();
-    if (cur && !location.hash) location.hash = cur;
+    await loadLibrary(fresh, S.clip && { id: S.clip.id, time: video.currentTime });
   }
 }, 4000);

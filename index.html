@@ -13,6 +13,7 @@
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16c3.5-6.5 7.5-10 12-10s8.5 3.5 12 10c-3.5 6.5-7.5 10-12 10S7.5 22.5 4 16z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="4" fill="var(--face)"/></svg>
     <span>Kinesis Studio</span>
   </div>
+  <select id="mobileClips" aria-label="Choose a clip"></select>
   <div class="clip-title" id="clipTitle"></div>
   <div class="disclaimer" title="Measurements are machine-tracked. Interpretations are AI hypotheses about behaviour, not facts about honesty or character.">AI-assisted read · observations, not verdicts</div>
 </header>
@@ -36,12 +37,12 @@
     <div class="player" id="player" hidden>
       <div class="layers" role="group" aria-label="Overlay layers">
         <button data-layer="face" class="on"><i style="background:var(--face)"></i>Face</button>
-        <button data-layer="eyes" class="on"><i style="background:var(--eyes)"></i>Eyes &amp; gaze</button>
+        <button data-layer="eyes" class="on"><i style="background:var(--eyes)"></i>Eyes<span> &amp; gaze</span></button>
         <button data-layer="body" class="on"><i style="background:var(--body)"></i>Body</button>
         <button data-layer="hands" class="on"><i style="background:var(--hands)"></i>Hands</button>
-        <button data-layer="chips" class="on"><i style="background:var(--text-2)"></i>Live tags</button>
+        <button data-layer="chips" class="on"><i style="background:var(--text-2)"></i>Tags</button>
         <span class="spacer"></span>
-        <button id="dimBtn" title="Dim the video to see the tracking better">Dim video</button>
+        <button id="dimBtn" title="Dim the video to see the tracking better">Dim</button>
       </div>
       <div class="video-wrap" id="videoWrap">
         <video id="video" playsinline preload="auto"></video>
@@ -52,12 +53,15 @@
       <div class="controls">
         <button id="playBtn" class="play" aria-label="Play"><svg viewBox="0 0 24 24"><path id="playIcon" d="M7 5v14l12-7z"/></svg></button>
         <span class="time" id="timeLabel">0:00.0</span>
-        <button class="ghost" id="prevMoment" title="Previous moment ( [ )">◀ moment</button>
-        <button class="ghost" id="nextMoment" title="Next moment ( ] )">moment ▶</button>
+        <button class="ghost" aria-label="Previous moment" id="prevMoment" title="Previous moment ( [ )">◀ <span>moment</span></button>
+        <button class="ghost" aria-label="Next moment" id="nextMoment" title="Next moment ( ] )"><span>moment</span> ▶</button>
         <span class="spacer"></span>
         <label class="ghost select">Signal
-          <select id="signalPick">
-            <option value="look">Gaze + head direction</option>
+          <select id="signalPick" aria-label="Signal">
+            <option value="look">Gaze</option>
+            <option value="f0_hz">Pitch · Hz</option>
+            <option value="loudness_dbfs">Level · dBFS</option>
+            <option value="words_sec">Pace · words/s</option>
             <option value="blink">Blinks</option>
             <option value="brow_furrow">Brow furrow</option>
             <option value="brow_raise">Brow raise</option>
@@ -69,24 +73,33 @@
           </select>
         </label>
         <label class="ghost select">Speed
-          <select id="rate"><option>0.25</option><option>0.5</option><option selected>1</option><option>1.5</option></select>
+          <select id="rate" aria-label="Playback speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>1.5</option></select>
         </label>
       </div>
       <div class="timeline" id="timeline">
         <div class="lane-labels">
-          <div>Moments</div><div>Eyes</div><div>Face</div><div>Hands</div><div>Body</div><div>Voice</div><div>Signal</div>
+          <div>Moments</div><div class="arc-label">Arc</div><div>Eyes</div><div>Face</div><div>Hands</div><div>Body</div>
+          <div class="voice-label">Voice</div><div>Words</div><div>Sync</div><div>Signal</div>
         </div>
         <div class="lanes" id="lanes">
           <div class="lane" data-lane="moments"></div>
+          <div class="lane" data-lane="arc"></div>
           <div class="lane" data-lane="eyes"></div>
           <div class="lane" data-lane="face"></div>
           <div class="lane" data-lane="hands"></div>
           <div class="lane" data-lane="body"></div>
           <div class="lane" data-lane="voice"></div>
+          <div class="lane" data-lane="words"></div>
+          <div class="lane" data-lane="congruence"></div>
           <div class="lane signal"><canvas id="sigCanvas"></canvas></div>
           <div class="playhead" id="playhead"></div>
           <div class="tip" id="tip" hidden></div>
         </div>
+      </div>
+      <div class="legend" aria-label="Timeline key">
+        <span class="pitch">Pitch</span><span class="level">Level</span><span class="pause">Pause</span>
+        <span class="filler">Filler</span><span class="hedge">Hedge</span><span class="certainty">Certainty</span>
+        <span class="cut-key">Cut</span>
       </div>
       <div class="transcript" id="transcript"></div>
     </div>
@@ -94,11 +107,14 @@
 
   <aside class="panel" id="panel" hidden>
     <nav class="tabs">
-      <button data-tab="now" class="on">Now</button>
+      <button data-tab="report" class="on">Report</button>
+      <button data-tab="now">Now</button>
       <button data-tab="moments">Moments</button>
       <button data-tab="read">The read</button>
     </nav>
-    <section data-pane="now" class="pane on">
+    <section data-pane="report" class="pane on" id="reportPane"></section>
+    <section data-pane="now" class="pane">
+      <div class="card" id="voiceCard"><h4>Voice right now</h4><div class="kv" id="voiceNow"></div></div>
       <div class="card">
         <h4>Head &amp; gaze</h4>
         <div class="gaze-row">
