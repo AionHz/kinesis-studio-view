@@ -1,0 +1,32 @@
+{
+  "id": "20261220-weekly-address-v3-test-2",
+  "title": "Weekly Address v3 (test)",
+  "source": "/Users/stepan/Projects/kinesis-studio/samples/weekly_address_july4.webm",
+  "bits_per_pixel": 0.01794,
+  "duration": 171.257415,
+  "width": 1280,
+  "height": 720,
+  "fps": 29.97002997002997,
+  "has_audio": true,
+  "analysed_at": "2026-12-20T19:31:21",
+  "status": "ready",
+  "cuts": [
+    5.239,
+    64.464,
+    161.628
+  ],
+  "sample_fps": 29.97,
+  "pose_fps": 15.0,
+  "lower_body_visible_pct": 0.0,
+  "pulse_note": "Low encoded bitrate per pixel",
+  "diarization": "Sherpa ONNX \u00b7 estimated audio clusters",
+  "speakers": [
+    {
+      "id": "s1",
+      "label": "Speaker 1"
+    }
+  ],
+  "face_found_pct": 91.5,
+  "event_count": 234,
+  "moment_count": 10
+}

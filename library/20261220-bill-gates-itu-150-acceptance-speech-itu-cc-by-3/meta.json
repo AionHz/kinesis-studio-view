@@ -1,0 +1,32 @@
+{
+  "id": "20261220-bill-gates-itu-150-acceptance-speech-itu-cc-by-3",
+  "title": "Bill Gates \u2014 ITU 150 acceptance speech (ITU, CC BY 3.0)",
+  "source": "/Users/stepan/Projects/kinesis-studio/samples/bill_gates_itu150.webm",
+  "bits_per_pixel": 0.03321,
+  "duration": 163.84,
+  "width": 1280,
+  "height": 720,
+  "fps": 23.976023976023978,
+  "has_audio": true,
+  "analysed_at": "2026-12-20T19:30:15",
+  "status": "ready",
+  "cuts": [
+    1.21,
+    54.846,
+    163.121
+  ],
+  "sample_fps": 23.976,
+  "pose_fps": 15.0,
+  "lower_body_visible_pct": 0.0,
+  "pulse_note": "Insufficient frame rate or resolution",
+  "diarization": "Sherpa ONNX \u00b7 estimated audio clusters",
+  "speakers": [
+    {
+      "id": "s1",
+      "label": "Speaker 1"
+    }
+  ],
+  "face_found_pct": 98.8,
+  "event_count": 243,
+  "moment_count": 10
+}

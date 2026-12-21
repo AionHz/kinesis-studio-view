@@ -1,0 +1,310 @@
+{
+  "author": "GPT-6.3 Astra via T3 Code",
+  "created": "2026-12-20T19:34:15-05:00",
+  "summary": "Gates turns an award thank-you into a case for digital banking, then gives the ITU a list of things it can do. He repeatedly finishes a thought at a lower pitch, leaves a little space and comes back louder with both hands rising. The pattern is clearest as he moves from regulation to simpler technology around 129 seconds and returns to the anniversary around 142 seconds. The biggest apparent change in his gestures comes from the camera moving to a tighter shot at 54.85 seconds.",
+  "baseline": "In this recording he usually faces forward or slightly to his left, dipping and lifting his head as he speaks. His hands often rise together to chest level, fingers spread, then drop below the frame. His median voiced pitch is 172 Hz, his typical voiced level is −27.8 dBFS and his usual pace in uninterrupted passages is 2.33 words per second. His blink rate is about 21 per minute, with a median closure of 125 ms. These comparisons describe this speech alone.",
+  "report": {
+    "voice": "The pitch and level change most clearly at phrase boundaries. After “award” there is 0.88 s of quiet, then a louder restart. His pace reaches about four words a second in short stretches around 43–45 s. At 126–130 s the median drops to 1.3 in the middle of a list of long terms. Ten measured quiet intervals include 1.58 s between the list of services and the providers’ perspective. Breathing, word length and a prepared reading could all account for much of this rhythm. Exact pitch peaks are less certain than the repeated rises and falls.",
+    "words": "The transcript has 354 words. The opening is personal, with “I’m honored” and “I’d like.” The only filler match is the verb in “I’d like to take this opportunity” at 15.4 s. The two negations concern his absence and access to banks. The later “we” introduces a shared opportunity and a need for expertise. Repeated clauses beginning with “by” structure the requests. No clear restart or verbal filler stands out, though automatic transcription can smooth both away.",
+    "face": "His head turns a few degrees either side of its usual angle and his gaze often holds in roughly the same direction. Glasses catch light, especially as he tips his chin up. The tracker registers 56 blinks, including a short run of closely spaced closures from 134 to 142 s. Squinting, reflections and reading could all affect those counts. At 143 s the corners of his mouth briefly lift as he speaks. The shape alone gives little information about feeling.",
+    "body": "In the wider view his shoulders stay roughly level while his hands open, gather and drop in pairs. A good example is the sequence from 43 to 51 s. After the edit the camera shows mostly head and shoulders. At 127.1 s one hand crosses in front of his upper chest, then both move apart. The apparent neck contact in the automatic label is unconfirmed.",
+    "congruence": "At 128.8–129.6 s a louder, higher restart, a brow lift and two raised hands coincide around “and by advocating.” At 152.2–152.6 s the level rises near “adding” as his brows rise and his eyes briefly close. These look like phrase accents. At 54.85 s the hands disappear while the explanation continues across an edit. That change has a clear camera explanation. Exact syllable alignment is uncertain.",
+    "micro_expressions": "Eight brief brow-lowering candidates last 125–376 ms. I compared frames before, at and after 3.962, 11.261, 44.378, 47.631, 50.175, 89.673, 97.514 and 102.394 s. At 47.631 s the inner brows draw closer and ease apart. At 102.394 s the strongest score coincides with a head dip of about 10° in 0.2 s. At 50.175 s his eyes narrow, and a blink follows the 89.673 s candidate. The other changes are subtle behind his frames. Speech, perspective and tracking are plausible explanations. Confidence in a distinct expression is low. Brief lip closures such as the one at 6.67 s fall inside spoken phrases and are excluded.",
+    "cue_meter_read": "Experimental cue density compares six-second windows with Gates’s own median of zero in this clip. It ranges from −2.46 to +2.54 SD. Peaks occur at 56–62 (+2.3), 72–78 (+1.7), 83–89 (+1.8), 125–131 (+2.4) and 137–143 s (+2.5 SD). All five combine pitch with timing or wording. The strongest spans the pause before “For 150 years.” Script structure, breathing, emphasis and word alignment can produce this pattern. The heuristic weights are planning 30%, distancing 25%, word and face contrast 20%, pitch 15% and facial tension 10%. Missing signals, gaze, fidgeting, jitter and shimmer contribute zero. No single cue is reliable. Human accuracy in deception studies averages about 54%. Published machine examples are around 56–67%, including DOLOS at about 56–58% across datasets and 67% within one. Those figures do not validate this meter. It measures cue density only.",
+    "movement": "Hand detections fall from about 44% of frames in the wider shot to 17% in the close view as the face grows from 31% to 46% of frame height. The median tracked joint speed stays near 0.07 frame heights per second in both shots, rising to about 0.13 during the sweep at 126–130 s. Cropping limits the comparison. Hips and legs are out of view, so forward torso angle, shoulder-to-hip ratio, gait and cadence are unavailable.",
+    "physiology": "No pulse estimate is supported. The 23.98 fps video falls below the engine’s near-30 fps requirement and the encoded bitrate per pixel is also low. No sustained pitch or amplitude modulation windows qualified. Median jitter of 1.84% and shimmer of 9.95% depend on sounds, compression and recording conditions. They cannot establish stress or health.",
+    "communication_style": "He opens with thanks, names a problem, explains the economics and then gives his audience four actions. The repeated “by” clauses give each action a similar opening beat. He returns to the ITU’s anniversary and thanks the audience again. The biggest vocal resets often fall at those structural turns.",
+    "emotional_arc": [
+      {
+        "t0": 1.58,
+        "t1": 15.2,
+        "label": "Formal thanks and a pause before explaining his absence"
+      },
+      {
+        "t0": 15.2,
+        "t1": 40.7,
+        "label": "Personal introduction to digital banking"
+      },
+      {
+        "t0": 40.7,
+        "t1": 54.85,
+        "label": "Quicker phrasing and open hands on limited access"
+      },
+      {
+        "t0": 54.85,
+        "t1": 96.14,
+        "label": "Close-up explanation of services and costs"
+      },
+      {
+        "t0": 96.14,
+        "t1": 107.94,
+        "label": "Direct appeal to the ITU"
+      },
+      {
+        "t0": 107.94,
+        "t1": 140.64,
+        "label": "Four proposals with repeated vocal and hand accents"
+      },
+      {
+        "t0": 140.64,
+        "t1": 162.9,
+        "label": "A pause, anniversary tribute and quieter final thanks"
+      }
+    ],
+    "key_takeaways": [
+      "Watch 127–130 s for how he marks a new list item with both palms and a vocal restart.",
+      "The 54.85 s cut removes much of the hand space. The lower hand count afterward says little about how much he gestures.",
+      "The largest experimental peak straddles a 1.17 s sentence break before the anniversary tribute."
+    ]
+  },
+  "moments": [
+    {
+      "t0": 6.5,
+      "t1": 10.5,
+      "title": "A break after the award",
+      "channels": [
+        "voice",
+        "words",
+        "face",
+        "body"
+      ],
+      "observed": "His pitch falls on the end of the thanks. His lips close during quiet from 7.84 to 8.72 s. The next phrase begins louder and both hands come up as he explains his absence.",
+      "could_mean": [
+        "The break separates the thanks from the explanation."
+      ],
+      "also_could_be": [
+        "A breath or the spacing of a prepared line would give the same pattern."
+      ],
+      "confidence": "high",
+      "research": "Phrase boundaries and planning both create pauses. The measured quiet is clearer than its cause.",
+      "ref": "m1"
+    },
+    {
+      "t0": 42.5,
+      "t1": 46.5,
+      "title": "Open hands on difficult choices",
+      "channels": [
+        "words",
+        "voice",
+        "hands",
+        "face"
+      ],
+      "observed": "He opens both hands at chest height while describing difficult choices. Pace rises above his usual 2.33 words per second and the brow briefly draws down at 44.38 s.",
+      "could_mean": [
+        "The paired hands may illustrate the choice between uses of limited funds."
+      ],
+      "also_could_be": [
+        "He uses this hand shape elsewhere, and short words raise the measured rate."
+      ],
+      "confidence": "medium",
+      "research": "Beat gestures can accompany spoken emphasis. Their shape rarely identifies a particular meaning.",
+      "ref": "m2"
+    },
+    {
+      "t0": 47.5,
+      "t1": 51.5,
+      "title": "From open palms to gathered fingers",
+      "channels": [
+        "words",
+        "voice",
+        "hands",
+        "face"
+      ],
+      "observed": "His hands drop near “resources,” return around 49 s and gather into smaller fingertip gestures as he describes limited bank access. Median pitch in this window is about 202 Hz, above his 172 Hz baseline.",
+      "could_mean": [
+        "The smaller beats may mark the shift from the problem to its cause."
+      ],
+      "also_could_be": [
+        "They could follow ordinary speech rhythm. His head angle and squint also change."
+      ],
+      "confidence": "medium",
+      "research": "Brow appearance varies with head pitch. The hand sequence is clearer than either brief brow score.",
+      "ref": "m3"
+    },
+    {
+      "t0": 54.35,
+      "t1": 57.8,
+      "title": "The camera changes the hand count",
+      "channels": [
+        "body",
+        "hands",
+        "words",
+        "voice"
+      ],
+      "observed": "Both hands are visible at the end of the banking example. At 54.846 s the view cuts closer, cropping them out as he moves on to mobile technology.",
+      "could_mean": [
+        "The edit visually separates the problem and the proposed solution."
+      ],
+      "also_could_be": [
+        "It may simply join two takes or camera angles."
+      ],
+      "confidence": "high",
+      "research": "A framing change alters visibility immediately. Missing hand detections cannot establish stillness."
+    },
+    {
+      "t0": 74.6,
+      "t1": 78.7,
+      "title": "Space between customers and providers",
+      "channels": [
+        "voice",
+        "words",
+        "face"
+      ],
+      "observed": "After the list of accounts, credit and other services his lips come together. There is 1.58 s of quiet from 75.91 s, then he turns slightly as he starts “For their part.”",
+      "could_mean": [
+        "The longest measured pause sets off the providers’ perspective."
+      ],
+      "also_could_be": [
+        "He may be taking a breath after the list or waiting for the next line."
+      ],
+      "confidence": "high",
+      "research": "This gap is supported by low audio energy. The lip movement falls at a speech boundary."
+    },
+    {
+      "t0": 86,
+      "t1": 90,
+      "title": "A louder restatement",
+      "channels": [
+        "voice",
+        "words",
+        "face"
+      ],
+      "observed": "After “near zero,” his voice rises in pitch and level at about 87.5 s. His chin lifts on “In other words” and dips afterward. A small brow change at 89.67 s precedes a blink.",
+      "could_mean": [
+        "He may be drawing attention to the summary of the cost argument."
+      ],
+      "also_could_be": [
+        "A normal sentence restart and the changing angle behind his glasses could produce these cues."
+      ],
+      "confidence": "medium",
+      "research": "Pitch accents often organize speech. A brief brow score near an eye closure has limited specificity.",
+      "ref": "m4"
+    },
+    {
+      "t0": 104.5,
+      "t1": 108.5,
+      "title": "The first of four proposals",
+      "channels": [
+        "voice",
+        "words",
+        "face"
+      ],
+      "observed": "Pitch and level rise as he names the ITU’s role. He closes his lips, pauses from 107.19 to 107.94 s, then starts “By encouraging” with a stronger voice.",
+      "could_mean": [
+        "The reset gives the first action its own beat."
+      ],
+      "also_could_be": [
+        "Prepared punctuation and a breath would also explain it."
+      ],
+      "confidence": "high",
+      "research": "The repeated grammatical pattern supports a structural reading of the pause.",
+      "ref": "m5"
+    },
+    {
+      "t0": 117.5,
+      "t1": 121.5,
+      "title": "A pause between list items",
+      "channels": [
+        "voice",
+        "words",
+        "hands",
+        "face"
+      ],
+      "observed": "Pitch falls, his lips close and the audio goes quiet from 119.58 to 120.45 s. Checking each side places “countries” before the gap and “by providing” after it. Both hands rise back into view.",
+      "could_mean": [
+        "The pause separates service quality from coordination between regulators."
+      ],
+      "also_could_be": [
+        "Breathing or reading cadence could account for the break."
+      ],
+      "confidence": "high",
+      "research": "The automatic pause label places “countries” too late. The quiet interval and the neighboring phrases give a better boundary.",
+      "ref": "m6"
+    },
+    {
+      "t0": 126,
+      "t1": 130,
+      "title": "Two hands mark the next request",
+      "channels": [
+        "hands",
+        "voice",
+        "face",
+        "words"
+      ],
+      "observed": "One hand crosses his chest at 127.1 s. Both descend and return upright around 129.2 s. As he says “and by advocating,” his pitch rebounds from a low ending, his voice gets louder and his brows lift.",
+      "could_mean": [
+        "The paired gesture and vocal reset may introduce the request for simpler technology."
+      ],
+      "also_could_be": [
+        "This is also his recurring list cadence. The hand passes in front of the collar without clear neck contact."
+      ],
+      "confidence": "high",
+      "research": "Gesture beats and pitch accents can coincide in prepared speech. A two-dimensional overlap does not establish touch.",
+      "ref": "m7"
+    },
+    {
+      "t0": 132.5,
+      "t1": 136.5,
+      "title": "A quick sequence of eye closures",
+      "channels": [
+        "eyes",
+        "face",
+        "words",
+        "voice"
+      ],
+      "observed": "His level drops near 133.5 s and pitch rebounds as he describes wider use. His eyes close briefly around 133.96 and again near 136.05 s. More closures follow over the next few seconds.",
+      "could_mean": [
+        "The closures may punctuate a longer spoken clause."
+      ],
+      "also_could_be": [
+        "Reflections, a squint or ordinary eye moisture could influence the count."
+      ],
+      "confidence": "low",
+      "research": "Blink patterns depend on the task and visual conditions. A short cluster cannot separate those causes.",
+      "ref": "m8"
+    },
+    {
+      "t0": 139.5,
+      "t1": 143.5,
+      "title": "Back to the anniversary",
+      "channels": [
+        "voice",
+        "words",
+        "hands",
+        "face"
+      ],
+      "observed": "After “digital systems” he pauses for 1.17 s. The level rises sharply on the restart around 141.9 s. Both palms appear as he says “For 150 years.”",
+      "could_mean": [
+        "The pause and lifted hands mark the return from proposals to the tribute."
+      ],
+      "also_could_be": [
+        "A paragraph break in a prepared script would also explain this reset."
+      ],
+      "confidence": "high",
+      "research": "The break is visible in the audio level. Coincident changes in pace and pitch describe the delivery only.",
+      "ref": "m9"
+    },
+    {
+      "t0": 148.5,
+      "t1": 152.5,
+      "title": "A final accent on the ITU’s contribution",
+      "channels": [
+        "voice",
+        "words",
+        "face",
+        "hands"
+      ],
+      "observed": "He starts the next sentence with a higher pitch, brings his hands up near 150.5 s and dips his head. Around “you’re adding” the recorded level reaches −10.5 dBFS, well above his −27.8 dBFS reference. His brows rise as his eyes briefly close.",
+      "could_mean": [
+        "The louder phrase may stress what the audience is contributing to the legacy."
+      ],
+      "also_could_be": [
+        "Vowel loudness, head movement and an ordinary blink could make the alignment look stronger."
+      ],
+      "confidence": "medium",
+      "research": "A short level peak depends on speech sounds and microphone conditions. The phrase is more secure than the exact accented syllable.",
+      "ref": "m10"
+    }
+  ],
+  "caveats": "This 163.84 s recording of Bill Gates accepting the 2015 ITU 150 award looks prepared and likely scripted. A teleprompter is possible but cannot be confirmed. There is no spontaneous comparison or audience response. Cuts occur at 1.21, 54.846 and 163.121 s. The 1280 × 720 image at 23.98 fps, camera angle, eyeglass glare and close crop limit fine facial and body judgments. One estimated audio cluster is present. I checked words against a second local transcription of the audio and compared pitch, level and quiet intervals with the frames. Of 354 word timings, 108 were adjusted, so phrase timing is safer than syllable timing. Cultural conventions, rehearsal and editing can all shape the delivery. Confidence refers to the visible or audible pattern and its local context."
+}
