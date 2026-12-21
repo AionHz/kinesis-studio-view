@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "windows": [
+    {
+      "t0": 0,
+      "t1": 6,
+      "level": null,
+      "z": null,
+      "what": "No clear change to describe",
+      "could_mean": "Too little information to tell",
+      "could_also_be": "Limited audio or camera coverage",
+      "channels": []
+    },
+    {
+      "t0": 6,
+      "t1": 8,
+      "level": null,
+      "z": null,
+      "what": "The head nods",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "body"
+      ]
+    },
+    {
+      "t0": 8,
+      "t1": 10,
+      "level": null,
+      "z": null,
+      "what": "No clear change to describe",
+      "could_mean": "Too little information to tell",
+      "could_also_be": "Limited audio or camera coverage",
+      "channels": []
+    },
+    {
+      "t0": 10,
+      "t1": 14,
+      "level": null,
+      "z": null,
+      "what": "The head nods",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "body"
+      ]
+    },
+    {
+      "t0": 14,
+      "t1": 16,
+      "level": null,
+      "z": null,
+      "what": "No clear change to describe",
+      "could_mean": "Too little information to tell",
+      "could_also_be": "Limited audio or camera coverage",
+      "channels": []
+    },
+    {
+      "t0": 16,
+      "t1": 18,
+      "level": null,
+      "z": null,
+      "what": "The head nods, the brows lift",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "body",
+        "face"
+      ]
+    },
+    {
+      "t0": 18,
+      "t1": 22,
+      "level": null,
+      "z": null,
+      "what": "No clear change to describe",
+      "could_mean": "Too little information to tell",
+      "could_also_be": "Limited audio or camera coverage",
+      "channels": []
+    },
+    {
+      "t0": 22,
+      "t1": 24,
+      "level": null,
+      "z": null,
+      "what": "Hand movement quickens",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "body"
+      ]
+    },
+    {
+      "t0": 24,
+      "t1": 26,
+      "level": null,
+      "z": null,
+      "what": "No clear change to describe",
+      "could_mean": "Too little information to tell",
+      "could_also_be": "Limited audio or camera coverage",
+      "channels": []
+    },
+    {
+      "t0": 26,
+      "t1": 28,
+      "level": null,
+      "z": null,
+      "what": "Blinks cluster together",
+      "could_mean": "A change in attention",
+      "could_also_be": "Dry eyes or glare",
+      "channels": [
+        "face"
+      ]
+    },
+    {
+      "t0": 28,
+      "t1": 44,
+      "level": null,
+      "z": null,
+      "what": "No clear change to describe",
+      "could_mean": "Too little information to tell",
+      "could_also_be": "Limited audio or camera coverage",
+      "channels": []
+    },
+    {
+      "t0": 44,
+      "t1": 46,
+      "level": null,
+      "z": null,
+      "what": "The brows lift, the head nods",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "face",
+        "body"
+      ]
+    },
+    {
+      "t0": 46,
+      "t1": 50,
+      "level": null,
+      "z": null,
+      "what": "No clear change to describe",
+      "could_mean": "Too little information to tell",
+      "could_also_be": "Limited audio or camera coverage",
+      "channels": []
+    },
+    {
+      "t0": 50,
+      "t1": 52,
+      "level": null,
+      "z": null,
+      "what": "The head nods",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "body"
+      ]
+    },
+    {
+      "t0": 52,
+      "t1": 56,
+      "level": null,
+      "z": null,
+      "what": "No clear change to describe",
+      "could_mean": "Too little information to tell",
+      "could_also_be": "Limited audio or camera coverage",
+      "channels": []
+    },
+    {
+      "t0": 56,
+      "t1": 58,
+      "level": null,
+      "z": null,
+      "what": "The brows lift",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "face"
+      ]
+    },
+    {
+      "t0": 58,
+      "t1": 62,
+      "level": null,
+      "z": null,
+      "what": "No clear change to describe",
+      "could_mean": "Too little information to tell",
+      "could_also_be": "Limited audio or camera coverage",
+      "channels": []
+    },
+    {
+      "t0": 62,
+      "t1": 64,
+      "level": null,
+      "z": null,
+      "what": "Blinks cluster together",
+      "could_mean": "A change in attention",
+      "could_also_be": "Dry eyes or glare",
+      "channels": [
+        "face"
+      ]
+    },
+    {
+      "t0": 64,
+      "t1": 72,
+      "level": null,
+      "z": null,
+      "what": "No clear change to describe",
+      "could_mean": "Too little information to tell",
+      "could_also_be": "Limited audio or camera coverage",
+      "channels": []
+    },
+    {
+      "t0": 72,
+      "t1": 74,
+      "level": null,
+      "z": null,
+      "what": "The head nods, blinks cluster together",
+      "could_mean": "A change in attention",
+      "could_also_be": "Dry eyes or glare",
+      "channels": [
+        "body",
+        "face"
+      ]
+    },
+    {
+      "t0": 74,
+      "t1": 84,
+      "level": null,
+      "z": null,
+      "what": "No clear change to describe",
+      "could_mean": "Too little information to tell",
+      "could_also_be": "Limited audio or camera coverage",
+      "channels": []
+    },
+    {
+      "t0": 84,
+      "t1": 88,
+      "level": null,
+      "z": null,
+      "what": "The head nods",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "body"
+      ]
+    },
+    {
+      "t0": 88,
+      "t1": 90,
+      "level": null,
+      "z": null,
+      "what": "No clear change to describe",
+      "could_mean": "Too little information to tell",
+      "could_also_be": "Limited audio or camera coverage",
+      "channels": []
+    },
+    {
+      "t0": 90,
+      "t1": 92,
+      "level": null,
+      "z": null,
+      "what": "Blinks cluster together",
+      "could_mean": "A change in attention",
+      "could_also_be": "Dry eyes or glare",
+      "channels": [
+        "face"
+      ]
+    },
+    {
+      "t0": 92,
+      "t1": 108,
+      "level": null,
+      "z": null,
+      "what": "No clear change to describe",
+      "could_mean": "Too little information to tell",
+      "could_also_be": "Limited audio or camera coverage",
+      "channels": []
+    },
+    {
+      "t0": 108,
+      "t1": 110,
+      "level": null,
+      "z": null,
+      "what": "Blinks cluster together",
+      "could_mean": "A change in attention",
+      "could_also_be": "Dry eyes or glare",
+      "channels": [
+        "face"
+      ]
+    },
+    {
+      "t0": 110,
+      "t1": 112,
+      "level": null,
+      "z": null,
+      "what": "The head shakes",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "body"
+      ]
+    },
+    {
+      "t0": 112,
+      "t1": 118,
+      "level": null,
+      "z": null,
+      "what": "No clear change to describe",
+      "could_mean": "Too little information to tell",
+      "could_also_be": "Limited audio or camera coverage",
+      "channels": []
+    },
+    {
+      "t0": 118,
+      "t1": 120,
+      "level": null,
+      "z": null,
+      "what": "The brows lift, the head nods",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "face",
+        "body"
+      ]
+    },
+    {
+      "t0": 120,
+      "t1": 146,
+      "level": null,
+      "z": null,
+      "what": "No clear change to describe",
+      "could_mean": "Too little information to tell",
+      "could_also_be": "Limited audio or camera coverage",
+      "channels": []
+    },
+    {
+      "t0": 146,
+      "t1": 148,
+      "level": null,
+      "z": null,
+      "what": "The head nods, the head shakes",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "body"
+      ]
+    },
+    {
+      "t0": 148,
+      "t1": 171.257415,
+      "level": null,
+      "z": null,
+      "what": "No clear change to describe",
+      "could_mean": "Too little information to tell",
+      "could_also_be": "Limited audio or camera coverage",
+      "channels": []
+    }
+  ],
+  "moments": [
+    {
+      "t": 16.88,
+      "t0": 14.88,
+      "t1": 19.38,
+      "level": null,
+      "reason": "The head nods, the brows lift",
+      "thumb": "thumbs/16.88.jpg"
+    },
+    {
+      "t": 62.262,
+      "t0": 60.262,
+      "t1": 64.762,
+      "level": null,
+      "reason": "Several blinks occur in quick succession",
+      "thumb": "thumbs/62.262.jpg"
+    },
+    {
+      "t": 118,
+      "t0": 116,
+      "t1": 120.5,
+      "level": null,
+      "reason": "The brows lift, the head nods",
+      "thumb": "thumbs/118.jpg"
+    }
+  ],
+  "profile": {
+    "composure": 3,
+    "energy": 4,
+    "consistency": 4,
+    "notes": {
+      "composure": "Too little baseline data to rate this reliably.",
+      "energy": "Head movement speed varies quite a bit across this clip.",
+      "consistency": "Speaking pace varies a little across this clip."
+    }
+  }
+}

@@ -1,0 +1,1028 @@
+{
+  "version": 1,
+  "windows": [
+    {
+      "t0": 0,
+      "t1": 5.239,
+      "level": null,
+      "z": null,
+      "what": "No clear change to describe",
+      "could_mean": "Too little information to tell",
+      "could_also_be": "Limited audio or camera coverage",
+      "channels": []
+    },
+    {
+      "t0": 5.239,
+      "t1": 7.239,
+      "level": null,
+      "z": null,
+      "what": "Pitch stays near its usual level",
+      "could_mean": "A measured delivery",
+      "could_also_be": "Reading prepared remarks",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 7.239,
+      "t1": 8.25,
+      "level": null,
+      "z": null,
+      "what": "Pitch is higher than usual here",
+      "could_mean": "Excitement or extra vocal effort",
+      "could_also_be": "A question or a pitch accent",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 8.25,
+      "t1": 10.25,
+      "level": "steady",
+      "z": 0.51,
+      "what": "Hand movement quickens",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "body"
+      ]
+    },
+    {
+      "t0": 10.25,
+      "t1": 12.25,
+      "level": "steady",
+      "z": 0.68,
+      "what": "Speech runs slower than usual here",
+      "could_mean": "Effort to recall a detail",
+      "could_also_be": "Careful wording or a scripted pause",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 12.25,
+      "t1": 14.25,
+      "level": "elevated",
+      "z": 1.12,
+      "what": "Speech slows down, voice pitch drops",
+      "could_mean": "The end of a thought",
+      "could_also_be": "A routine change in intonation",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 14.25,
+      "t1": 16.25,
+      "level": "calm",
+      "z": -0.28,
+      "what": "Voice pitch rises, voice gets louder",
+      "could_mean": "Excitement or extra vocal effort",
+      "could_also_be": "A question or a pitch accent",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 16.25,
+      "t1": 18.25,
+      "level": "calm",
+      "z": -0.96,
+      "what": "The head nods, the brows lift",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "body",
+        "face"
+      ]
+    },
+    {
+      "t0": 18.25,
+      "t1": 20.25,
+      "level": "calm",
+      "z": -2.07,
+      "what": "A hand flicks",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "body"
+      ]
+    },
+    {
+      "t0": 20.25,
+      "t1": 22.25,
+      "level": "calm",
+      "z": -2.12,
+      "what": "A hand flicks",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "body"
+      ]
+    },
+    {
+      "t0": 22.25,
+      "t1": 24.25,
+      "level": "calm",
+      "z": -0.78,
+      "what": "A hand flicks",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "body"
+      ]
+    },
+    {
+      "t0": 24.25,
+      "t1": 26.25,
+      "level": "calm",
+      "z": -0.08,
+      "what": "Voice pitch rises",
+      "could_mean": "Excitement or extra vocal effort",
+      "could_also_be": "A question or a pitch accent",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 26.25,
+      "t1": 28.25,
+      "level": "elevated",
+      "z": 1.14,
+      "what": "Pitch stays level, blinks cluster together",
+      "could_mean": "A change in attention",
+      "could_also_be": "Dry eyes or glare",
+      "channels": [
+        "voice",
+        "face"
+      ]
+    },
+    {
+      "t0": 28.25,
+      "t1": 30.25,
+      "level": "elevated",
+      "z": 1.05,
+      "what": "1.2 s pause",
+      "could_mean": "Time to plan the next phrase",
+      "could_also_be": "A breath or a deliberate beat",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 30.25,
+      "t1": 32.25,
+      "level": "elevated",
+      "z": 1.49,
+      "what": "Voice pitch rises",
+      "could_mean": "Excitement or extra vocal effort",
+      "could_also_be": "A question or a pitch accent",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 32.25,
+      "t1": 34.25,
+      "level": "steady",
+      "z": 0.78,
+      "what": "Voice gets louder",
+      "could_mean": "More effort behind the words",
+      "could_also_be": "A change in microphone distance",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 34.25,
+      "t1": 36.25,
+      "level": "calm",
+      "z": 0.09,
+      "what": "Voice pitch rises, hand movement quickens",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "voice",
+        "body"
+      ]
+    },
+    {
+      "t0": 36.25,
+      "t1": 38.25,
+      "level": "calm",
+      "z": -0.52,
+      "what": "Speech runs slower than usual here",
+      "could_mean": "Effort to recall a detail",
+      "could_also_be": "Careful wording or a scripted pause",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 38.25,
+      "t1": 40.25,
+      "level": "calm",
+      "z": -0.34,
+      "what": "Pitch stays near its usual level",
+      "could_mean": "A measured delivery",
+      "could_also_be": "Reading prepared remarks",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 40.25,
+      "t1": 42.25,
+      "level": "calm",
+      "z": -0.1,
+      "what": "Voice pitch rises",
+      "could_mean": "Excitement or extra vocal effort",
+      "could_also_be": "A question or a pitch accent",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 42.25,
+      "t1": 44.25,
+      "level": "calm",
+      "z": -0.24,
+      "what": "Voice gets louder",
+      "could_mean": "More effort behind the words",
+      "could_also_be": "A change in microphone distance",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 44.25,
+      "t1": 46.25,
+      "level": "calm",
+      "z": -0.36,
+      "what": "The head nods",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "body"
+      ]
+    },
+    {
+      "t0": 46.25,
+      "t1": 48.25,
+      "level": "calm",
+      "z": -0.76,
+      "what": "A hand flicks",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "body"
+      ]
+    },
+    {
+      "t0": 48.25,
+      "t1": 50.25,
+      "level": "calm",
+      "z": -0.63,
+      "what": "A hand flicks, pitch stays level",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "body",
+        "voice"
+      ]
+    },
+    {
+      "t0": 50.25,
+      "t1": 52.25,
+      "level": "calm",
+      "z": -0.12,
+      "what": "Pitch stays near its usual level",
+      "could_mean": "A measured delivery",
+      "could_also_be": "Reading prepared remarks",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 52.25,
+      "t1": 54.25,
+      "level": "steady",
+      "z": 0.52,
+      "what": "Voice gets louder, voice pitch rises",
+      "could_mean": "More effort behind the words",
+      "could_also_be": "A change in microphone distance",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 54.25,
+      "t1": 56.25,
+      "level": "steady",
+      "z": 0.73,
+      "what": "Speech runs slower than usual here",
+      "could_mean": "Effort to recall a detail",
+      "could_also_be": "Careful wording or a scripted pause",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 56.25,
+      "t1": 58.25,
+      "level": "calm",
+      "z": 0.39,
+      "what": "The brows lift",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "face"
+      ]
+    },
+    {
+      "t0": 58.25,
+      "t1": 60.25,
+      "level": "steady",
+      "z": 0.67,
+      "what": "Pitch is higher than usual here",
+      "could_mean": "Excitement or extra vocal effort",
+      "could_also_be": "A question or a pitch accent",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 60.25,
+      "t1": 61.25,
+      "level": "calm",
+      "z": 0.03,
+      "what": "A hand flicks",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "body"
+      ]
+    },
+    {
+      "t0": 61.25,
+      "t1": 63.25,
+      "level": null,
+      "z": null,
+      "what": "Voice pitch drops",
+      "could_mean": "The end of a thought",
+      "could_also_be": "A routine change in intonation",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 63.25,
+      "t1": 64.464,
+      "level": null,
+      "z": null,
+      "what": "Pitch stays near its usual level",
+      "could_mean": "A measured delivery",
+      "could_also_be": "Reading prepared remarks",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 64.464,
+      "t1": 67.25,
+      "level": null,
+      "z": null,
+      "what": "Voice pitch rises",
+      "could_mean": "Excitement or extra vocal effort",
+      "could_also_be": "A question or a pitch accent",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 67.25,
+      "t1": 69.25,
+      "level": "elevated",
+      "z": 1.37,
+      "what": "Voice gets louder",
+      "could_mean": "More effort behind the words",
+      "could_also_be": "A change in microphone distance",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 69.25,
+      "t1": 71.25,
+      "level": "calm",
+      "z": 0.34,
+      "what": "Speech runs slower than usual here",
+      "could_mean": "Effort to recall a detail",
+      "could_also_be": "Careful wording or a scripted pause",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 71.25,
+      "t1": 73.25,
+      "level": "high",
+      "z": 1.55,
+      "what": "Speech runs slower than usual here",
+      "could_mean": "Effort to recall a detail",
+      "could_also_be": "Careful wording or a scripted pause",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 73.25,
+      "t1": 75.25,
+      "level": "calm",
+      "z": 0.41,
+      "what": "Blinks cluster together, voice pitch rises",
+      "could_mean": "Excitement or extra vocal effort",
+      "could_also_be": "A question or a pitch accent",
+      "channels": [
+        "face",
+        "voice"
+      ]
+    },
+    {
+      "t0": 75.25,
+      "t1": 77.25,
+      "level": "steady",
+      "z": 0.51,
+      "what": "Pitch stays near its usual level",
+      "could_mean": "A measured delivery",
+      "could_also_be": "Reading prepared remarks",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 77.25,
+      "t1": 79.25,
+      "level": "calm",
+      "z": -0.8,
+      "what": "Voice pitch rises",
+      "could_mean": "Excitement or extra vocal effort",
+      "could_also_be": "A question or a pitch accent",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 79.25,
+      "t1": 81.25,
+      "level": "calm",
+      "z": 0.16,
+      "what": "Pitch stays near its usual level",
+      "could_mean": "A measured delivery",
+      "could_also_be": "Reading prepared remarks",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 81.25,
+      "t1": 83.25,
+      "level": "calm",
+      "z": 0.45,
+      "what": "Voice gets softer",
+      "could_mean": "The end of a thought",
+      "could_also_be": "A routine change in intonation",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 83.25,
+      "t1": 85.25,
+      "level": "steady",
+      "z": 0.86,
+      "what": "The head nods",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "body"
+      ]
+    },
+    {
+      "t0": 85.25,
+      "t1": 87.25,
+      "level": "calm",
+      "z": 0.46,
+      "what": "The head nods",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "body"
+      ]
+    },
+    {
+      "t0": 87.25,
+      "t1": 89.25,
+      "level": "calm",
+      "z": 0.27,
+      "what": "Speech runs slower than usual here",
+      "could_mean": "Effort to recall a detail",
+      "could_also_be": "Careful wording or a scripted pause",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 89.25,
+      "t1": 91.25,
+      "level": "calm",
+      "z": 0.02,
+      "what": "Blinks cluster together, the brows lift",
+      "could_mean": "A change in attention",
+      "could_also_be": "Dry eyes or glare",
+      "channels": [
+        "face"
+      ]
+    },
+    {
+      "t0": 91.25,
+      "t1": 93.25,
+      "level": "steady",
+      "z": 0.76,
+      "what": "Speech runs slower than usual here",
+      "could_mean": "Effort to recall a detail",
+      "could_also_be": "Careful wording or a scripted pause",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 93.25,
+      "t1": 95.25,
+      "level": "high",
+      "z": 1.89,
+      "what": "Voice pitch rises",
+      "could_mean": "Excitement or extra vocal effort",
+      "could_also_be": "A question or a pitch accent",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 95.25,
+      "t1": 97.25,
+      "level": "elevated",
+      "z": 1.36,
+      "what": "Voice pitch rises",
+      "could_mean": "Excitement or extra vocal effort",
+      "could_also_be": "A question or a pitch accent",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 97.25,
+      "t1": 99.25,
+      "level": "high",
+      "z": 1.7,
+      "what": "Speech runs slower than usual here",
+      "could_mean": "Effort to recall a detail",
+      "could_also_be": "Careful wording or a scripted pause",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 99.25,
+      "t1": 101.25,
+      "level": "steady",
+      "z": 0.81,
+      "what": "1.2 s pause, voice pitch rises",
+      "could_mean": "Time to plan the next phrase",
+      "could_also_be": "A breath or a deliberate beat",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 101.25,
+      "t1": 103.25,
+      "level": "elevated",
+      "z": 1.22,
+      "what": "Pitch stays near its usual level",
+      "could_mean": "A measured delivery",
+      "could_also_be": "Reading prepared remarks",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 103.25,
+      "t1": 105.25,
+      "level": "calm",
+      "z": -0.4,
+      "what": "Speech runs slower than usual here",
+      "could_mean": "Effort to recall a detail",
+      "could_also_be": "Careful wording or a scripted pause",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 105.25,
+      "t1": 107.25,
+      "level": "elevated",
+      "z": 1.29,
+      "what": "Pitch stays level",
+      "could_mean": "A measured delivery",
+      "could_also_be": "Reading prepared remarks",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 107.25,
+      "t1": 109.25,
+      "level": "elevated",
+      "z": 1.27,
+      "what": "Voice pitch rises",
+      "could_mean": "Excitement or extra vocal effort",
+      "could_also_be": "A question or a pitch accent",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 109.25,
+      "t1": 111.25,
+      "level": "elevated",
+      "z": 1.07,
+      "what": "Blinks cluster together, voice pitch rises",
+      "could_mean": "Excitement or extra vocal effort",
+      "could_also_be": "A question or a pitch accent",
+      "channels": [
+        "face",
+        "voice"
+      ]
+    },
+    {
+      "t0": 111.25,
+      "t1": 113.25,
+      "level": "calm",
+      "z": -0.21,
+      "what": "The head shakes",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "body"
+      ]
+    },
+    {
+      "t0": 113.25,
+      "t1": 115.25,
+      "level": "calm",
+      "z": -0.21,
+      "what": "Voice pitch drops",
+      "could_mean": "The end of a thought",
+      "could_also_be": "A routine change in intonation",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 115.25,
+      "t1": 117.25,
+      "level": "calm",
+      "z": -0.08,
+      "what": "Speech runs slower than usual here",
+      "could_mean": "Effort to recall a detail",
+      "could_also_be": "Careful wording or a scripted pause",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 117.25,
+      "t1": 119.25,
+      "level": "calm",
+      "z": -0.34,
+      "what": "Pitch stays level, the head nods",
+      "could_mean": "A measured delivery",
+      "could_also_be": "Reading prepared remarks",
+      "channels": [
+        "voice",
+        "body"
+      ]
+    },
+    {
+      "t0": 119.25,
+      "t1": 121.25,
+      "level": "calm",
+      "z": -0.47,
+      "what": "Pitch stays near its usual level",
+      "could_mean": "A measured delivery",
+      "could_also_be": "Reading prepared remarks",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 121.25,
+      "t1": 123.25,
+      "level": "calm",
+      "z": -0.38,
+      "what": "Pitch stays near its usual level",
+      "could_mean": "A measured delivery",
+      "could_also_be": "Reading prepared remarks",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 123.25,
+      "t1": 125.25,
+      "level": "calm",
+      "z": -0.46,
+      "what": "Speech runs slower than usual here",
+      "could_mean": "Effort to recall a detail",
+      "could_also_be": "Careful wording or a scripted pause",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 125.25,
+      "t1": 127.25,
+      "level": "calm",
+      "z": -0.3,
+      "what": "Speech runs slower than usual here",
+      "could_mean": "Effort to recall a detail",
+      "could_also_be": "Careful wording or a scripted pause",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 127.25,
+      "t1": 129.25,
+      "level": "calm",
+      "z": -0.59,
+      "what": "Voice pitch rises",
+      "could_mean": "Excitement or extra vocal effort",
+      "could_also_be": "A question or a pitch accent",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 129.25,
+      "t1": 131.25,
+      "level": "calm",
+      "z": -1.39,
+      "what": "Speech runs faster than usual here",
+      "could_mean": "A burst of enthusiasm",
+      "could_also_be": "A well-rehearsed passage",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 131.25,
+      "t1": 133.25,
+      "level": "calm",
+      "z": -2.44,
+      "what": "Speech runs faster than usual here",
+      "could_mean": "A burst of enthusiasm",
+      "could_also_be": "A well-rehearsed passage",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 133.25,
+      "t1": 135.25,
+      "level": "calm",
+      "z": -1.57,
+      "what": "Pitch is lower than usual here",
+      "could_mean": "The end of a thought",
+      "could_also_be": "A routine change in intonation",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 135.25,
+      "t1": 137.25,
+      "level": "calm",
+      "z": -0.82,
+      "what": "Pitch is higher than usual here",
+      "could_mean": "Excitement or extra vocal effort",
+      "could_also_be": "A question or a pitch accent",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 137.25,
+      "t1": 139.25,
+      "level": "calm",
+      "z": -0.69,
+      "what": "Voice pitch drops",
+      "could_mean": "The end of a thought",
+      "could_also_be": "A routine change in intonation",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 139.25,
+      "t1": 141.25,
+      "level": "calm",
+      "z": -1.07,
+      "what": "Pitch stays level",
+      "could_mean": "A measured delivery",
+      "could_also_be": "Reading prepared remarks",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 141.25,
+      "t1": 143.25,
+      "level": "calm",
+      "z": -0.17,
+      "what": "Speech runs slower than usual here",
+      "could_mean": "Effort to recall a detail",
+      "could_also_be": "Careful wording or a scripted pause",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 143.25,
+      "t1": 145.25,
+      "level": "calm",
+      "z": 0.19,
+      "what": "Voice pitch rises",
+      "could_mean": "Excitement or extra vocal effort",
+      "could_also_be": "A question or a pitch accent",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 145.25,
+      "t1": 147.25,
+      "level": "calm",
+      "z": -0.82,
+      "what": "Speech runs faster than usual here",
+      "could_mean": "A burst of enthusiasm",
+      "could_also_be": "A well-rehearsed passage",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 147.25,
+      "t1": 149.25,
+      "level": "calm",
+      "z": -1.19,
+      "what": "Voice gets softer",
+      "could_mean": "The end of a thought",
+      "could_also_be": "A routine change in intonation",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 149.25,
+      "t1": 151.25,
+      "level": "calm",
+      "z": -0.92,
+      "what": "Pitch stays near its usual level",
+      "could_mean": "A measured delivery",
+      "could_also_be": "Reading prepared remarks",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 151.25,
+      "t1": 153.25,
+      "level": "calm",
+      "z": -0.59,
+      "what": "The brows lift",
+      "could_mean": "Emphasis on a point",
+      "could_also_be": "A familiar speaking rhythm",
+      "channels": [
+        "face"
+      ]
+    },
+    {
+      "t0": 153.25,
+      "t1": 155.25,
+      "level": "calm",
+      "z": -0.62,
+      "what": "Pitch stays level",
+      "could_mean": "A measured delivery",
+      "could_also_be": "Reading prepared remarks",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 155.25,
+      "t1": 157.25,
+      "level": "calm",
+      "z": -0.99,
+      "what": "Voice pitch drops",
+      "could_mean": "The end of a thought",
+      "could_also_be": "A routine change in intonation",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 157.25,
+      "t1": 158.75,
+      "level": "calm",
+      "z": -1.15,
+      "what": "Speech runs slower than usual here",
+      "could_mean": "Effort to recall a detail",
+      "could_also_be": "Careful wording or a scripted pause",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 158.75,
+      "t1": 160.75,
+      "level": null,
+      "z": null,
+      "what": "Pitch stays level, voice pitch drops",
+      "could_mean": "A measured delivery",
+      "could_also_be": "Reading prepared remarks",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 160.75,
+      "t1": 161.628,
+      "level": null,
+      "z": null,
+      "what": "Pitch stays near its usual level",
+      "could_mean": "A measured delivery",
+      "could_also_be": "Reading prepared remarks",
+      "channels": [
+        "voice"
+      ]
+    },
+    {
+      "t0": 161.628,
+      "t1": 171.257415,
+      "level": null,
+      "z": null,
+      "what": "No clear change to describe",
+      "could_mean": "Too little information to tell",
+      "could_also_be": "Limited audio or camera coverage",
+      "channels": []
+    }
+  ],
+  "moments": [
+    {
+      "t": 26.63,
+      "t0": 24.63,
+      "t1": 29.13,
+      "level": "elevated",
+      "reason": "Pitch stays level, blinks cluster together",
+      "thumb": "thumbs/26.63.jpg"
+    },
+    {
+      "t": 93.39,
+      "t0": 91.39,
+      "t1": 95.89,
+      "level": "high",
+      "reason": "Pitch rises above the usual range",
+      "thumb": "thumbs/93.39.jpg"
+    },
+    {
+      "t": 109.25,
+      "t0": 107.25,
+      "t1": 111.75,
+      "level": "elevated",
+      "reason": "Blinks cluster together, voice pitch rises",
+      "thumb": "thumbs/109.25.jpg"
+    }
+  ],
+  "profile": {
+    "composure": 3,
+    "energy": 3,
+    "consistency": 4,
+    "notes": {
+      "composure": "Pressure sometimes reaches Elevated or higher.",
+      "energy": "Voice pitch varies moderately across this clip.",
+      "consistency": "Speaking pace varies a little across this clip."
+    }
+  }
+}

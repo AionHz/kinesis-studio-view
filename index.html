@@ -1,293 +1,106 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kinesis Studio</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2311161f'/%3E%3Cpath d='M6 16c3-6 7-9 10-9s7 3 10 9c-3 6-7 9-10 9s-7-3-10-9z' fill='none' stroke='%235cc8ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23f0b35a'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <title>Kinesis Studio</title>
+  <script type="module" src="app.js"></script>
 </head>
 <body>
-<header class="top" id="topBar">
-  <div class="brand">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16c3.5-6.5 7.5-10 12-10s8.5 3.5 12 10c-3.5 6.5-7.5 10-12 10S7.5 22.5 4 16z" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="16" cy="16" r="4" fill="var(--ch-face)"/></svg>
-    <span class="brand-text">Kinesis Studio</span>
-  </div>
-
-  <button type="button" class="clip-picker" id="clipPickerBtn" aria-expanded="false" aria-controls="libraryDrawer" title="Switch video clip">
-    <span class="clip-picker-title" id="clipTitle">Loading library…</span>
-    <span class="clip-picker-count" id="clipCountBadge"></span>
-    <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </button>
-
-  <div class="speaker-bar" id="speakerBar" role="group" aria-label="Filter by speaker" hidden></div>
-
-  <span class="top-spacer"></span>
-
-  <div class="disclaimer-wrap">
-    <button type="button" class="disclaimer" id="disclaimerBtn" aria-expanded="false" aria-controls="disclaimerPop" title="Measurements are machine-tracked. Interpretations are AI hypotheses about observable delivery, never verdicts on honesty or mental health.">
-      <span class="disc-dot" aria-hidden="true"></span>
-      <span class="disc-full">AI-assisted · Observations, not verdicts</span>
-      <span class="disc-short">Observations, not verdicts</span>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="playIcon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.8Q6 2 8.6 3.6L21 11q1.6 1 0 2L8.6 20.4Q6 22 6 19.2Z"/></symbol>
+    <symbol id="pauseIcon" viewBox="0 0 24 24"><path stroke-width="4.5" d="M7.5 5v14m9-14v14"/></symbol>
+    <symbol id="previousIcon" viewBox="0 0 24 24"><path d="M5 5v14"/><path fill="currentColor" d="M19 5 8 12l11 7Z"/></symbol>
+    <symbol id="soundIcon" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13-1q3 4 0 8m3-11q5 7 0 14"/></symbol>
+    <symbol id="muteIcon" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 1 5 5m0-5-5 5"/></symbol>
+    <symbol id="expandIcon" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="waveIcon" viewBox="0 0 24 24"><path d="M2 12h4l3-8 5 16 3-10 2 2h3"/></symbol>
+    <symbol id="infoIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.2"/></symbol>
+    <symbol id="summaryIcon" viewBox="0 0 24 24"><path d="M3 6.5h12m-12 5.5h9M3 17.5h6m5-1 2 2 5-6"/></symbol>
+    <symbol id="downIcon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="replayIcon" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .5 6"/></symbol>
+  </svg>
+  <header><div class="bar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path stroke-width="3" d="M10 4H5a1 1 0 0 0-1 1v6m18 17h5a1 1 0 0 0 1-1v-6M10 10v12m1-5L24 4M15 15l7 7"/></svg>
+      <span>Kinesis <span>Studio</span></span>
+    </div>
+    <label class="clip"><span id="title">Loading clips…</span><svg><use href="#downIcon"/></svg><select id="clips" aria-label="Switch clip"></select></label>
+    <button class="notice" id="about" aria-label="Signals, not verdicts · experimental. About pressure">
+      <svg><use href="#infoIcon"/></svg>Signals, not verdicts · experimental
     </button>
-    <div class="pop-card disclaimer-pop" id="disclaimerPop" hidden>
-      <strong>Observations, not verdicts</strong>
-      <p>Movements, gaze, and acoustics are machine-estimated and compared against <em>this speaker’s own baseline</em> in the clip—not population norms.</p>
-      <p>AI interpretations offer testable delivery hypotheses alongside innocent everyday explanations. Coinciding cues never prove intent, honesty, or mental state.</p>
-    </div>
-  </div>
-</header>
-
-<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
-<aside class="drawer" id="libraryDrawer" aria-label="Clip library" hidden>
-  <div class="drawer-head">
-    <div class="drawer-title">Clip Library <span id="clipCount" class="muted"></span></div>
-    <button type="button" class="icon-btn" id="drawerCloseBtn" aria-label="Close library">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-  <div id="clipList" class="clip-list"></div>
-  <div class="drawer-help" id="drawerHelp">
-    <strong>Add a clip via T3</strong>
-    <p>Ask <code>analyse ~/path/to/video.mp4</code> in T3, or run <code>./studio add video.mp4</code>.</p>
-  </div>
-</aside>
-
-<div class="layout" id="layout">
-  <main class="stage" id="stage">
-    <div class="empty" id="empty">
-      <h2>No clip selected</h2>
-      <p>Open the clip switcher above to pick an analysed video.</p>
-    </div>
-
-    <div class="player" id="player" hidden>
-      <div class="video-sentinel" id="videoSentinel">
-        <div class="video-dock" id="videoDock">
-          <div class="video-wrap" id="videoWrap">
-            <video id="video" playsinline preload="auto"></video>
-            <canvas id="overlay"></canvas>
-            <div class="chips" id="chips"></div>
-            <div class="spk-video-badge" id="spkVideoBadge" hidden></div>
-            <div class="noface" id="noface" hidden>Face out of view</div>
-
-            <div class="overlay-toolbar" id="overlayToolbar">
-              <div class="preset-seg" role="group" aria-label="Overlay preset">
-                <button type="button" data-preset="clean" title="Clean video, no overlays">Clean</button>
-                <button type="button" data-preset="smart" class="on" title="Subtle gaze &amp; active visual cues only">Smart</button>
-                <button type="button" data-preset="full" title="Full forensic tracking mesh">Full</button>
-              </div>
-              <button type="button" class="ov-pill" id="dimBtn" title="Dim video to inspect tracking">Dim</button>
-              <div class="layers-menu-wrap">
-                <button type="button" class="ov-pill" id="layersMenuBtn" aria-expanded="false" aria-controls="layersPop" title="Customize tracking layers">
-                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2L2 5.2 8 8.4l6-3.2L8 2zM2 8.2l6 3.2 6-3.2M2 11.2l6 3.2 6-3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="ov-lbl" id="layersBtnLabel">Layers</span>
-                </button>
-                <div class="pop-card layers-pop" id="layersPop" hidden>
-                  <div class="pop-mobile-presets">
-                    <div class="pop-title">Overlay mode</div>
-                    <div class="pop-preset-row">
-                      <button type="button" data-preset="clean">Clean</button>
-                      <button type="button" data-preset="smart" class="on">Smart</button>
-                      <button type="button" data-preset="full">Full</button>
-                    </div>
-                    <button type="button" id="dimMobileBtn" class="pop-dim-btn"><i style="background:var(--accent)"></i>Dim video background</button>
-                  </div>
-                  <div class="pop-title">Tracking layers</div>
-                  <button type="button" data-layer="face"><i style="background:var(--ch-face)"></i>Face contours</button>
-                  <button type="button" data-layer="eyes" class="on"><i style="background:var(--accent)"></i>Eyes &amp; gaze</button>
-                  <button type="button" data-layer="body"><i style="background:var(--ch-body)"></i>Body posture</button>
-                  <button type="button" data-layer="hands"><i style="background:var(--ch-body)"></i>Hands</button>
-                  <button type="button" data-layer="chips" class="on"><i style="background:var(--text-2)"></i>Visual event tags</button>
-                </div>
-              </div>
-            </div>
+  </div></header>
+  <dialog id="limits">
+    <h2>How to read pressure</h2>
+    <p>Pressure shows when signals stack up compared with this speaker’s usual delivery. It can reflect extra effort, emphasis or the rhythm of a prepared speech. No single cue reliably reveals intent.</p>
+    <p>Camera cuts, framing, audio quality and transcription errors can change the result. A dash means there’s no reading for that time.</p>
+    <form method="dialog"><button class="primary">Got it</button></form>
+  </dialog>
+  <p id="status" role="status">Opening studio…</p>
+  <main hidden>
+    <section class="workspace" aria-label="Player and timeline">
+      <div class="player" id="player">
+        <div class="stage">
+          <video id="video" playsinline preload="auto" aria-label="Current clip"></video>
+          <canvas id="overlay" aria-hidden="true"></canvas>
+          <section id="recap" aria-label="Recap" hidden>
+            <div class="eyebrow">Recap</div><h2 id="recapTitle"></h2>
+            <div id="recapMoments"></div>
+            <button class="primary" id="replay"><svg><use href="#replayIcon"/></svg>Replay</button>
+          </section>
+        </div>
+        <div class="transport">
+          <button id="prev" title="Previous moment (J)" aria-label="Previous moment"><svg><use href="#previousIcon"/></svg></button>
+          <button id="play" title="Play (Space)" aria-label="Play"><svg><use href="#playIcon"/></svg></button>
+          <button id="next" title="Next moment (K)" aria-label="Next moment"><svg><use href="#previousIcon"/></svg></button>
+          <span class="clock"><time id="elapsed">0:00</time><span> / </span><time id="duration"></time></span>
+          <button id="sound" title="Mute" aria-label="Mute"><svg><use href="#soundIcon"/></svg></button>
+          <div class="switch" id="presets" role="group" aria-label="Tracking overlay">
+            <button>Clean</button><button aria-pressed="true">Track</button><button>Detail</button>
           </div>
-
-          <div class="mini-bar" id="miniBar">
-            <div class="mini-info" id="miniScrollTop" title="Tap to scroll back to full video">
-              <div class="mini-time" id="miniTimeLabel">0:00.0 / 0:00.0</div>
-              <div class="mini-sub" id="miniCaption">Playing clip · tap video for stage</div>
-            </div>
-            <button type="button" class="mini-btn" id="miniPrevBtn" aria-label="Previous moment" title="Previous moment">
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 5L7.5 10l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <button type="button" class="play mini-play" id="miniPlayBtn" aria-label="Play or pause">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-path" d="M7 5v14l12-7z"/></svg>
-            </button>
-            <button type="button" class="mini-btn" id="miniNextBtn" aria-label="Next moment" title="Next moment">
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <div class="mini-progress" id="miniProgress" role="progressbar" aria-label="Playback progress">
-              <div class="mini-progress-fill" id="miniProgressFill"></div>
-            </div>
-          </div>
+          <button id="fullscreen" title="Fullscreen" aria-label="Fullscreen"><svg><use href="#expandIcon"/></svg></button>
         </div>
       </div>
-
-      <div class="slowmo-bar" id="slowMoBar" hidden>
-        <span class="slowmo-pill">◆ 0.25× Slow-Mo</span>
-        <span class="slowmo-text" id="slowMoLabel"></span>
-        <span class="spacer"></span>
-        <button type="button" class="sm-btn" id="stepBackBtn" title="Previous frame (,)">◀ 1f</button>
-        <button type="button" class="sm-btn" id="stepFwdBtn" title="Next frame (.)">1f ▶</button>
-        <button type="button" class="sm-btn sm-exit" id="exitSlowMoBtn">Exit 0.25× ✕</button>
-      </div>
-
-      <div class="controls" aria-label="Playback controls">
-        <button type="button" id="playBtn" class="play" aria-label="Play or pause">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" class="play-path" d="M7 5v14l12-7z"/></svg>
-        </button>
-        <span class="time" id="timeLabel">0:00.0 / 0:00.0</span>
-
-        <div class="step-group" role="group" aria-label="Moment navigation">
-          <button type="button" class="ctrl-btn" id="prevMoment" title="Previous moment ( [ )">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Prev</span>
-          </button>
-          <button type="button" class="ctrl-btn" id="nextMoment" title="Next moment ( ] )">
-            <span>Next</span>
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
+      <section class="now" aria-label="Now">
+        <div class="pressure">
+          <div class="eyebrow"><svg><use href="#waveIcon"/></svg>Now <span>· Pressure</span></div>
+          <strong id="level">—</strong>
+          <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         </div>
-
-        <span class="spacer"></span>
-
-        <label class="ctrl-btn speed-pill" title="Playback speed">
-          <span class="speed-lbl">Speed</span>
-          <select id="rate" aria-label="Playback speed">
-            <option value="0.25">0.25×</option>
-            <option value="0.5">0.5×</option>
-            <option value="1" selected>1×</option>
-            <option value="1.5">1.5×</option>
-          </select>
-        </label>
-      </div>
-
-      <div class="timeline-card" id="timeline">
-        <div class="ruler-row">
-          <div class="ruler-pad"></div>
-          <div class="time-ruler" id="timeRuler" aria-hidden="true"></div>
+        <div class="reading">
+          <h2 id="what"></h2>
+          <p id="mean"></p><p id="also"></p>
         </div>
-        <div class="timeline-body">
-          <div class="lane-labels" id="laneLabels">
-            <div class="arc-label" id="arcLabel">Chapters</div>
-            <div class="moments-label" id="momentsLaneLabel">Moments</div>
-            <div class="signal-label">
-              <select id="signalPick" aria-label="Primary timeline signal"></select>
-            </div>
-            <div class="extra-lane-labels" id="extraLaneLabels" hidden></div>
-          </div>
-          <div class="lanes" id="lanes">
-            <div class="lane lane-arc" data-lane="arc" id="arcLane"></div>
-            <div class="lane lane-moments" data-lane="moments" id="momentsLane"></div>
-            <div class="lane lane-signal" id="signalLane"><canvas id="sigCanvas"></canvas></div>
-            <div class="extra-lanes" id="extraLanes" hidden></div>
-            <div class="cuts-layer" id="cutsLayer"></div>
-            <div class="playhead" id="playhead"></div>
-            <div class="tip" id="tip" hidden></div>
-          </div>
+      </section>
+      <section class="timeline" aria-label="Timeline">
+        <div class="sectionTitle"><h2>Timeline</h2><button id="more" aria-expanded="false" aria-controls="lanes">+ Signals</button></div>
+        <div id="scrub" role="slider" aria-label="Seek" aria-valuemin="0" tabindex="0">
+          <canvas id="ribbon" aria-hidden="true"></canvas>
+          <div id="lanes" hidden></div>
+          <div id="markers"></div><div id="needle"></div><output id="tip" hidden></output>
         </div>
-        <p class="tl-cue-caveat" id="tlCueCaveat" hidden></p>
-        <div class="tl-footer">
-          <button type="button" class="tl-toggle" id="tracksToggleBtn" aria-expanded="false">+ Tracks</button>
-          <div class="touch-tip" id="touchTip" hidden></div>
-          <span class="spacer"></span>
-          <button type="button" class="tl-toggle" id="transcriptToggleBtn" aria-expanded="false">Full text ▾</button>
-        </div>
+        <div id="ruler"></div>
+      </section>
+    </section>
+    <aside>
+      <section class="summary">
+        <div class="sectionTitle"><h2><svg><use href="#summaryIcon"/></svg>Bottom line</h2><select id="author" aria-label="Choose notes" hidden></select></div>
+        <p id="headline"></p>
+        <div id="profile"></div><p id="profileNote" hidden></p>
+      </section>
+      <div class="switch" id="tabs" role="group" aria-label="Explore clip">
+        <button aria-pressed="true">Moments</button><button>Signals</button><button>Transcript</button>
       </div>
-
-      <div class="transcript-wrap" id="transcriptWrap">
-        <div class="live-caption" id="liveCaption" title="Tap a word or expand Full text"></div>
-        <div class="transcript" id="transcript"></div>
-      </div>
-    </div>
+      <section class="panel" id="moments"><h2>Moments that matter</h2><div id="cards"></div></section>
+      <section class="panel" id="signals" hidden><h2>Signal history</h2><div id="charts"></div></section>
+      <section class="panel" id="transcript" hidden>
+        <input type="search" id="search" aria-label="Search transcript" placeholder="Search transcript">
+        <div id="words"></div><p id="noResults" hidden>No matches.</p>
+      </section>
+    </aside>
   </main>
-
-  <aside class="panel" id="panel" hidden>
-    <nav class="tabs" id="panelTabs" role="tablist" aria-label="Analysis views">
-      <button type="button" role="tab" aria-selected="true" data-tab="summary" class="on">Summary</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="moments">Moments <span class="tab-count" id="momentsCount"></span></button>
-      <button type="button" role="tab" aria-selected="false" data-tab="live">Live</button>
-    </nav>
-
-    <section data-pane="summary" class="pane on" id="summaryPane"></section>
-
-    <section data-pane="moments" class="pane" id="momentsPane">
-      <div class="moments-bar" id="momentsBar"></div>
-      <div class="moment-list" id="momentList"></div>
-    </section>
-
-    <section data-pane="live" class="pane" id="livePane">
-      <div class="live-section">
-        <div class="sec-head">
-          <h4>Happening now</h4>
-          <span class="sec-sub" id="liveTimeBadge">0:00.0</span>
-        </div>
-        <div id="activeEvents" class="active-list"></div>
-      </div>
-
-      <div class="live-section" id="voiceCard">
-        <div class="sec-head">
-          <h4 id="voiceCardTitle">Voice vs. baseline</h4>
-          <span class="ch-tag voice">Voice</span>
-        </div>
-        <div class="delta-grid" id="voiceNow"></div>
-      </div>
-
-      <div class="live-section" id="physioCard" hidden>
-        <div class="sec-head">
-          <h4>Physiology &amp; motion</h4>
-          <span class="ch-tag phys">Signals</span>
-        </div>
-        <div class="delta-grid" id="physioNow"></div>
-        <p class="cue-caveat live-cue-caveat" id="liveCueCaveat" hidden></p>
-      </div>
-
-      <div class="live-section">
-        <div class="sec-head">
-          <h4>Head &amp; gaze vs. centre</h4>
-          <span class="ch-tag face">Orientation</span>
-        </div>
-        <div class="gaze-row">
-          <svg viewBox="-50 -50 100 100" class="gaze" id="gazeDial" aria-label="Head and gaze orientation dial">
-            <circle r="44" class="ring"/><circle r="22" class="ring faint"/>
-            <line x1="-44" y1="0" x2="44" y2="0" class="axis"/><line x1="0" y1="-44" x2="0" y2="44" class="axis"/>
-            <circle r="5.5" id="headDot" class="head-dot"/>
-            <circle r="4" id="gazeDot" class="gaze-dot"/>
-          </svg>
-          <dl class="kv" id="headKv"></dl>
-        </div>
-        <p class="hint">Viewer perspective · <span class="dot head"></span> head angle · <span class="dot gz"></span> gaze + head</p>
-      </div>
-
-      <div class="live-section">
-        <div class="sec-head">
-          <h4>Face activity vs. resting</h4>
-          <span class="ch-tag face">Top shifts</span>
-        </div>
-        <div id="bsBars" class="bars"></div>
-      </div>
-
-      <div class="live-section" id="gaitLiveCard" hidden>
-        <div class="sec-head">
-          <h4>Posture &amp; gait</h4>
-          <span class="ch-tag body">Body</span>
-        </div>
-        <dl class="kv" id="gaitLiveKv"></dl>
-      </div>
-
-      <details class="acc baseline-drawer">
-        <summary>
-          <span class="acc-title">Personal baseline reference</span>
-          <span class="acc-meta" id="baselineMeta">Clip medians</span>
-        </summary>
-        <div class="acc-body">
-          <dl id="baseline" class="kv small"></dl>
-        </div>
-      </details>
-    </section>
-  </aside>
-</div>
-<script src="app.js"></script>
 </body>
 </html>

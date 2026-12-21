@@ -2,6 +2,24 @@
   "author": "GPT-6.3 Astra via T3 Code",
   "created": "2026-12-20T19:34:15-05:00",
   "summary": "Gates turns an award thank-you into a case for digital banking, then gives the ITU a list of things it can do. He repeatedly finishes a thought at a lower pitch, leaves a little space and comes back louder with both hands rising. The pattern is clearest as he moves from regulation to simpler technology around 129 seconds and returns to the anniversary around 142 seconds. The biggest apparent change in his gestures comes from the camera moving to a tighter shot at 54.85 seconds.",
+  "bottom_line": {
+    "headline": "Gates keeps a steady pace, then raises his voice and both hands to mark key points.",
+    "rewatch": [
+      {
+        "t": 87.46,
+        "why": "Voice rises on “In other words.”"
+      },
+      {
+        "t": 129.171,
+        "why": "Both hands rise as pitch rebounds."
+      },
+      {
+        "t": 140.72,
+        "why": "He pauses before the anniversary tribute."
+      }
+    ],
+    "profile_notes": "His pitch rises and falls while his speaking pace stays fairly even."
+  },
   "baseline": "In this recording he usually faces forward or slightly to his left, dipping and lifting his head as he speaks. His hands often rise together to chest level, fingers spread, then drop below the frame. His median voiced pitch is 172 Hz, his typical voiced level is −27.8 dBFS and his usual pace in uninterrupted passages is 2.33 words per second. His blink rate is about 21 per minute, with a median closure of 125 ms. These comparisons describe this speech alone.",
   "report": {
     "voice": "The pitch and level change most clearly at phrase boundaries. After “award” there is 0.88 s of quiet, then a louder restart. His pace reaches about four words a second in short stretches around 43–45 s. At 126–130 s the median drops to 1.3 in the middle of a list of long terms. Ten measured quiet intervals include 1.58 s between the list of services and the providers’ perspective. Breathing, word length and a prepared reading could all account for much of this rhythm. Exact pitch peaks are less certain than the repeated rises and falls.",
